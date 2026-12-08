@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3c9e">
+<title>Билеты по математике</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+/* VOICE spokesman-calm, like a good classmate's crib notes: short, exact, nothing skipped
+   IDEA a pocket exam notebook: ticket list with search, each ticket opens as a readable page
+   PICTURE small plots and diagrams drawn from the actual formulas in every ticket
+   COLOUR white paper, ballpoint blue ink, red margin accent for "кратко" and key formulas; dark navy at night
+   TYPE system UI sans for speed on phones, formulas in KaTeX
+   LAYOUT phone first: sticky search, one column; on wide screens the same column centred */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1430);--paper:light-dark(#f4f7ff,#151d42);--ink:light-dark(#141a33,#e7ebff);--soft:light-dark(#4b5375,#aab3da);--blue:light-dark(#1f3c9e,#8fa8ff);--red:light-dark(#c62a35,#ff7a7f);--line:light-dark(#d9e1f5,#2a3566);--grid:light-dark(#e9eefb,#1d2858);--ok:light-dark(#0b7a46,#4fd08f);--mark:light-dark(#ffe38a,#6b5a12)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0 10px;padding-top:max(10px,env(safe-area-inset-top))}
+.bar{display:flex;gap:8px;align-items:center}
+.bar h1{font-size:18px;margin:0;color:var(--blue);white-space:nowrap}
+#back{display:none}
+body.reading #back{display:inline-flex}
+body.reading .bar h1{display:none}
+.search{flex:1;position:relative}
+.search input{width:100%;font:inherit;font-size:16px;padding:10px 38px 10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);min-height:44px}
+.search input::-webkit-search-cancel-button{display:none}.search input:focus{outline:none;border-color:var(--blue)}
+.search button{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;min-height:36px;min-width:36px;padding:0;font-size:20px;color:var(--soft)}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hint{color:var(--soft);font-size:14px;margin:12px 0 4px}
+.progress{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);margin:12px 0}
+.progress .meter{flex:1;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.progress .meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+#list{list-style:none;margin:8px 0 40px;padding:0}
+#list li a{display:grid;grid-template-columns:44px 1fr 18px;gap:10px;align-items:start;text-decoration:none;color:var(--ink);padding:12px 4px;border-bottom:1px solid var(--line)}
+#list .num{font-weight:700;color:var(--blue);font-size:15px;background:var(--paper);border-radius:10px;text-align:center;padding:6px 0}
+#list .t{font-weight:600;line-height:1.35}
+#list .s{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:3px;line-height:1.4}
+#list .done{width:12px;height:12px;border-radius:50%;margin-top:8px;border:2px solid var(--line)}
+#list li.known .done{background:var(--ok);border-color:var(--ok)}
+#list li.miss a{color:var(--soft)}
+#list mark,article mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.empty{color:var(--soft);padding:20px 4px;display:none}
+.sep{font-size:13px;color:var(--soft);text-transform:none;margin:22px 4px 4px;font-weight:600}
+article{display:none;padding-bottom:30px}
+body.reading #home{display:none}
+article.on{display:block}
+article h2{font-size:24px;line-height:1.2;margin:18px 0 6px;color:var(--blue)}
+article .tag{font-size:14px;color:var(--soft)}
+article h3{font-size:19px;margin:24px 0 6px}
+article p{margin:8px 0}
+article ul,article ol{padding-left:22px;margin:8px 0}
+article li{margin:4px 0}
+.short{border-left:4px solid var(--red);background:var(--paper);border-radius:0 12px 12px 0;padding:10px 14px;margin:14px 0}
+.short b:first-child{display:block;color:var(--red);font-size:14px;letter-spacing:.02em}
+.key{border:2px solid var(--blue);border-radius:12px;padding:2px 12px;margin:10px 0;overflow-x:auto}
+.ex{background:var(--paper);border-radius:12px;padding:10px 14px;margin:12px 0}
+.ex>b:first-child{color:var(--blue)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:8px 0}
+.katex{font-size:1.06em}
+figure{margin:14px 0}
+figure svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+svg text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--soft)}
+svg .lbl{fill:var(--ink);font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:400}
+.tw{overflow-x:auto}
+details.q{border:1px solid var(--line);border-radius:12px;margin:8px 0}
+details.q summary{cursor:pointer;padding:11px 12px 11px 36px;position:relative;list-style:none;font-weight:600;min-height:44px}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::before{content:"+";position:absolute;left:12px;top:9px;font-size:20px;color:var(--blue);font-weight:700}
+details.q[open] summary::before{content:"−"}
+details.q .a{padding:0 14px 10px}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:26px 0 10px}
+.foot .knowbtn{grid-column:1/-1}
+.knowbtn.on{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.foot a{text-decoration:none}
+.foot a button{width:100%}
+.mute{color:var(--soft);font-size:14px}
+footer{color:var(--soft);font-size:13px;padding:10px 0 30px}
+@media(min-width:700px){body{font-size:18px}article h2{font-size:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<button id="back" type="button" aria-label="К списку билетов">← Билеты</button>
+<h1>Билеты</h1>
+<div class="search"><input id="q" type="search" placeholder="Поиск: ортогональность, Эйлер, вронскиан…" aria-label="Поиск по билетам" autocomplete="off"><button id="clr" type="button" aria-label="Очистить">×</button></div>
+</div></header>
+
+<main class="wrap">
+<section id="home">
+<div class="progress"><span id="pc">Выучено 0</span><span class="meter"><i id="pm"></i></span></div>
+<ul id="list"></ul>
+<p class="empty" id="empty">Ничего не найдено. Попробуй другое слово, например «ряд», «корни», «струна».</p>
+</section>
+
+<!-- ============ БИЛЕТ 1 ============ -->
+<article class="ticket" id="b1" data-n="1" data-title="Дифференциальные уравнения 1 порядка. Уравнения с разделяющимися переменными" data-sub="общее и частное решение, задача Коши, разделение переменных">
+<span class="tag">Билет 1</span>
+<h2>Дифференциальные уравнения 1 порядка. Уравнения с разделяющимися переменными</h2>
+<div class="short"><b>Кратко</b>ДУ 1 порядка связывает $x$, неизвестную функцию $y(x)$ и её первую производную. Если правая часть распадается на произведение «функция от $x$ × функция от $y$», переменные разделяют по разные стороны знака равенства и интегрируют.</div>
+<h3>Определения</h3>
+<p><b>Дифференциальное уравнение 1 порядка</b>: $F(x,y,y')=0$, или в разрешённом виде $y'=f(x,y)$.</p>
+<ul>
+<li><b>Решение</b>: функция $y=\varphi(x)$, которая при подстановке обращает уравнение в тождество.</li>
+<li><b>Общее решение</b>: $y=\varphi(x,C)$, семейство решений с произвольной константой $C$.</li>
+<li><b>Частное решение</b>: получается из общего при конкретном $C$.</li>
+<li><b>Задача Коши</b>: найти решение с условием $y(x_0)=y_0$.</li>
+</ul>
+<p><b>Теорема существования и единственности.</b> Если $f(x,y)$ и $\frac{\partial f}{\partial y}$ непрерывны в окрестности точки $(x_0,y_0)$, то задача Коши имеет решение, и оно единственно.</p>
+<p><b>Геометрический смысл.</b> Уравнение $y'=f(x,y)$ задаёт в каждой точке наклон касательной (поле направлений). Решения это <b>интегральные кривые</b>, которые идут вдоль этих направлений.</p>
+<h3>Уравнения с разделяющимися переменными</h3>
+<p>Вид: $y'=f(x)\,g(y)$ или $M_1(x)N_1(y)\,dx+M_2(x)N_2(y)\,dy=0$.</p>
+<p><b>Алгоритм:</b></p>
+<ol>
+<li>Пишем $y'=\frac{dy}{dx}$: $\frac{dy}{dx}=f(x)g(y)$.</li>
+<li>Разделяем: всё с $y$ влево, всё с $x$ вправо: $\frac{dy}{g(y)}=f(x)\,dx$ (при $g(y)\ne0$).</li>
+<li>Интегрируем обе части: $\int\frac{dy}{g(y)}=\int f(x)\,dx+C$.</li>
+<li>Проверяем, не потеряли ли решения $g(y)=0$: при делении на $g(y)$ они могли пропасть.</li>
+</ol>
+<div class="ex"><b>Пример.</b> $y'=xy$, $y(0)=1$.
+$$\frac{dy}{y}=x\,dx\;\Rightarrow\;\ln|y|=\frac{x^2}{2}+c\;\Rightarrow\;y=Ce^{x^2/2}$$
+$y=0$ тоже решение, оно входит при $C=0$. Из $y(0)=C=1$: $y=e^{x^2/2}$.</div>
+<figure><svg data-plot="b1" viewBox="0 0 360 220" role="img" aria-label="Семейство решений y = C e^{x²/2}"></svg><figcaption>Семейство решений $y=Ce^{x^2/2}$. Синяя кривая — решение задачи Коши $y(0)=1$. Через каждую точку проходит ровно одна кривая.</figcaption></figure>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Чем общее решение отличается от частного?</summary><div class="a">Общее содержит произвольную константу $C$ и описывает все решения. Частное это одно конкретное решение при определённом $C$, обычно найденное из начального условия.</div></details>
+<details class="q"><summary>Почему константу пишут только с одной стороны?</summary><div class="a">Константы от двух интегралов можно объединить в одну: $C=C_2-C_1$.</div></details>
+<details class="q"><summary>Откуда $\ln|y|$ превращается в $Ce^{\dots}$?</summary><div class="a">$|y|=e^{c}e^{x^2/2}$. Знак и $e^c$ объединяем в одну константу $C=\pm e^c$. Значение $C=0$ добавляем, потому что $y=0$ тоже решение.</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 2 ============ -->
+<article class="ticket" id="b2" data-n="2" data-title="Линейное дифференциальное уравнение 1 порядка y' + p(x)y = q(x)" data-sub="метод Бернулли, вариация постоянной, интегрирующий множитель">
+<span class="tag">Билет 2</span>
+<h2>Линейное дифференциальное уравнение 1 порядка</h2>
+<div class="short"><b>Кратко</b>Уравнение $y'+p(x)y=q(x)$ линейно относительно $y$ и $y'$. Решается подстановкой $y=uv$ (Бернулли), вариацией постоянной или интегрирующим множителем $\mu=e^{\int p\,dx}$. Ответ: общее решение однородного плюс частное решение неоднородного.</div>
+<p>$y$ и $y'$ входят в первой степени и не перемножаются. Если $q(x)\equiv0$, уравнение <b>однородное</b> (решается разделением переменных: $y=Ce^{-\int p\,dx}$), иначе <b>неоднородное</b>.</p>
+<h3>Способ 1. Метод Бернулли: $y=u\,v$</h3>
+$$u'v+uv'+p\,uv=q\;\Rightarrow\;u'v+u\,(v'+p\,v)=q$$
+<ol>
+<li>Выбираем $v$ так, чтобы скобка была нулём: $v'+pv=0\Rightarrow v=e^{-\int p\,dx}$.</li>
+<li>Остаётся $u'v=q\Rightarrow u=\int\frac{q}{v}\,dx+C$.</li>
+<li>$y=u\,v$.</li>
+</ol>
+<h3>Способ 2. Вариация постоянной (Лагранж)</h3>
+<p>Решаем однородное: $y=Ce^{-\int p\,dx}$. Затем считаем $C=C(x)$, подставляем в исходное уравнение и находим $C'(x)=q\,e^{\int p\,dx}$.</p>
+<h3>Способ 3. Интегрирующий множитель</h3>
+<p>Умножаем на $\mu=e^{\int p\,dx}$. Левая часть становится производной произведения:</p>
+$$\mu y'+\mu p\,y=(\mu y)'=\mu q\;\Rightarrow\;\mu y=\int\mu q\,dx+C$$
+<div class="key">$$y=e^{-\int p\,dx}\left(\int q\,e^{\int p\,dx}dx+C\right)$$</div>
+<p>Все три способа дают эту формулу.</p>
+<div class="ex"><b>Пример (лаба 2).</b> $y'+\frac{y}{x}=3x$, $y(1)=1$. Здесь $p=\frac1x$, $q=3x$.
+$$\mu=e^{\int\frac{dx}{x}}=e^{\ln x}=x,\qquad(xy)'=3x^2,\qquad xy=x^3+C,\qquad y=x^2+\frac Cx$$
+$y(1)=1+C=1\Rightarrow C=0$, ответ $y=x^2$.</div>
+<figure><svg data-plot="b2" viewBox="0 0 360 220" role="img" aria-label="Семейство y = x² + C/x"></svg><figcaption>Семейство $y=x^2+\frac Cx$. Синяя кривая $y=x^2$ проходит через точку $(1;1)$.</figcaption></figure>
+<h3>Структура решения</h3>
+<p>$y_{\text{общ}}=y_{\text{одн}}+y_{\text{ч}}$: общее решение однородного ($Cx^{-1}$ в примере) плюс одно частное решение неоднородного ($x^2$).</p>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Чем линейное отличается от уравнения Бернулли?</summary><div class="a">Уравнение Бернулли: $y'+py=q\,y^n$, $n\ne0,1$. Оно нелинейное из-за $y^n$, но заменой $z=y^{1-n}$ сводится к линейному.</div></details>
+<details class="q"><summary>Почему $(\mu y)'=\mu y'+\mu p y$?</summary><div class="a">По правилу производной произведения $(\mu y)'=\mu'y+\mu y'$, а $\mu'=\left(e^{\int p}\right)'=p\,e^{\int p}=p\mu$.</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 3 ============ -->
+<article class="ticket" id="b3" data-n="3" data-title="Линейное дифференциальное уравнение 2 порядка. Линейная независимость. Частное решение" data-sub="вронскиан, фундаментальная система, структура общего решения">
+<span class="tag">Билет 3</span>
+<h2>Линейное ДУ 2 порядка. Линейная независимость, частное решение</h2>
+<div class="short"><b>Кратко</b>Общее решение однородного уравнения $y''+py'+qy=0$ строится из двух линейно независимых решений: $y=C_1y_1+C_2y_2$. Независимость проверяют определителем Вронского $W\ne0$. Общее решение неоднородного = общее решение однородного + любое частное решение неоднородного.</div>
+<p>Вид: $y''+p(x)y'+q(x)y=f(x)$. При $f\equiv0$ уравнение <b>однородное</b>.</p>
+<h3>Свойства однородного уравнения</h3>
+<p>Если $y_1,y_2$ решения, то $C_1y_1+C_2y_2$ тоже решение (уравнение линейное).</p>
+<h3>Линейная независимость</h3>
+<p>Функции $y_1,y_2$ <b>линейно независимы</b> на $(a,b)$, если $\alpha_1y_1+\alpha_2y_2\equiv0$ только при $\alpha_1=\alpha_2=0$. Для двух функций это значит: $\frac{y_1}{y_2}\ne\text{const}$.</p>
+<p><b>Определитель Вронского:</b></p>
+<div class="key">$$W(x)=\begin{vmatrix}y_1&amp;y_2\\y_1'&amp;y_2'\end{vmatrix}=y_1y_2'-y_2y_1'$$</div>
+<ul>
+<li>Если $y_1,y_2$ линейно зависимы, то $W\equiv0$.</li>
+<li>Если $y_1,y_2$ решения однородного уравнения и $W\ne0$ хотя бы в одной точке, то они независимы (для решений $W$ либо $\equiv0$, либо нигде не равен 0).</li>
+</ul>
+<p>Два независимых решения называются <b>фундаментальной системой</b>. <b>Теорема:</b> общее решение однородного уравнения $y=C_1y_1+C_2y_2$.</p>
+<div class="ex"><b>Пример.</b> $y_1=e^x$, $y_2=e^{2x}$: $W=e^x\cdot2e^{2x}-e^{2x}\cdot e^x=e^{3x}\ne0$, независимы.<br>$y_1=\sin x$, $y_2=\cos x$: $W=\sin x(-\sin x)-\cos x\cos x=-1\ne0$, независимы.<br>$y_1=\sin x$, $y_2=2\sin x$: отношение равно 2, зависимы, $W\equiv0$.</div>
+<figure><svg data-plot="b3" viewBox="0 0 360 220" role="img" aria-label="sin x, cos x и 2 sin x"></svg><figcaption>$\sin x$ и $\cos x$ независимы: одну нельзя получить из другой умножением на число. $2\sin x$ (пунктир) зависима от $\sin x$.</figcaption></figure>
+<h3>Неоднородное уравнение и частное решение</h3>
+<div class="key">$$y_{\text{общ}}=C_1y_1+C_2y_2+y_{\text{ч}}$$</div>
+<p><b>Частное решение</b> это любое одно решение неоднородного уравнения. Его ищут:</p>
+<p><b>1. Методом неопределённых коэффициентов</b> (постоянные коэффициенты, специальная правая часть):</p>
+<div class="tw"><table><thead><tr><th>Правая часть $f(x)$</th><th>Ищем $y_{\text{ч}}$</th></tr></thead><tbody>
+<tr><td>$P_n(x)e^{\alpha x}$</td><td>$x^s\,Q_n(x)e^{\alpha x}$, $s$ = сколько раз $\alpha$ является корнем характеристического уравнения</td></tr>
+<tr><td>$e^{\alpha x}(P\cos\beta x+Q\sin\beta x)$</td><td>$x^s e^{\alpha x}(M\cos\beta x+N\sin\beta x)$, $s$ = кратность корня $\alpha+i\beta$</td></tr>
+</tbody></table></div>
+<p><b>2. Методом вариации постоянных</b> (общий случай): $y=C_1(x)y_1+C_2(x)y_2$, где</p>
+$$\begin{cases}C_1'y_1+C_2'y_2=0\\C_1'y_1'+C_2'y_2'=f(x)\end{cases}$$
+<div class="ex"><b>Пример.</b> $y''-3y'+2y=4$. Однородное: $k^2-3k+2=0$, $k=1,2$. Правая часть число, $\alpha=0$ не корень, ищем $y_{\text{ч}}=A$: $2A=4$, $A=2$. Ответ: $y=C_1e^x+C_2e^{2x}+2$.</div>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Зачем нужна линейная независимость?</summary><div class="a">Если взять зависимые $y_1$ и $y_2=2y_1$, то $C_1y_1+C_2y_2=(C_1+2C_2)y_1$: на самом деле одна константа, и не все решения получатся. Нужны два «разных» решения.</div></details>
+<details class="q"><summary>Почему общее решение неоднородного = однородное + частное?</summary><div class="a">Разность двух решений неоднородного уравнения решает однородное (правые части вычитаются). Значит любое решение = частное + какое-то решение однородного.</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 4 ============ -->
+<article class="ticket" id="b4" data-n="4" data-title="Постановка задач для уравнения гиперболического типа. Вывод уравнения колебаний струны" data-sub="волновое уравнение, начальные и граничные условия, физический смысл">
+<span class="tag">Билет 4</span>
+<h2>Уравнение гиперболического типа. Вывод уравнения колебаний струны</h2>
+<div class="short"><b>Кратко</b>Закон Ньютона для маленького кусочка струны даёт $u_{tt}=a^2u_{xx}+f$, где $a^2=T_0/\rho$. Нужны два начальных условия (форма и скорость) и граничные условия на концах.</div>
+<h3>Тип уравнения</h3>
+<p>Для $a_{11}u_{xx}+2a_{12}u_{xt}+a_{22}u_{tt}+\dots=0$ считают $D=a_{12}^2-a_{11}a_{22}$. $D&gt;0$ — гиперболическое, $D=0$ — параболическое, $D&lt;0$ — эллиптическое. Для $u_{tt}-a^2u_{xx}=0$: $a_{11}=-a^2$, $a_{22}=1$, $D=a^2&gt;0$, гиперболическое.</p>
+<h3>Вывод</h3>
+<p><b>Допущения:</b> струна тонкая и гибкая, колебания малые и поперечные (точки движутся только вверх-вниз), натяжение $T_0$ постоянно, $\rho$ — линейная плотность (масса единицы длины), $u(x,t)$ — отклонение точки $x$ в момент $t$.</p>
+<figure><svg viewBox="0 0 360 200" role="img" aria-label="Элемент струны и силы натяжения">
+<path d="M10 150 C 90 150, 120 70, 180 70 S 290 140, 350 150" fill="none" stroke="var(--line)" stroke-width="3"/>
+<path d="M130 88 C 150 74, 165 70, 180 70 S 215 76, 232 88" fill="none" stroke="var(--blue)" stroke-width="5"/>
+<line x1="130" y1="88" x2="78" y2="124" stroke="var(--red)" stroke-width="2.5" marker-end="url(#ar)"/>
+<line x1="232" y1="88" x2="290" y2="128" stroke="var(--red)" stroke-width="2.5" marker-end="url(#ar)"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>
+<line x1="130" y1="88" x2="80" y2="88" stroke="var(--soft)" stroke-dasharray="3 3"/>
+<line x1="232" y1="88" x2="282" y2="88" stroke="var(--soft)" stroke-dasharray="3 3"/>
+<text x="62" y="140" class="lbl">T₀</text><text x="292" y="144" class="lbl">T₀</text>
+<text x="96" y="104">α(x)</text><text x="250" y="104">α(x+dx)</text>
+<text x="168" y="60" class="lbl">dx</text>
+<line x1="130" y1="185" x2="130" y2="160" stroke="var(--soft)" stroke-dasharray="2 3"/><line x1="232" y1="185" x2="232" y2="160" stroke="var(--soft)" stroke-dasharray="2 3"/>
+<text x="124" y="197">x</text><text x="214" y="197">x+dx</text>
+</svg><figcaption>Кусочек струны $[x,x+dx]$ тянут в разные стороны две силы натяжения $T_0$. Из-за изгиба их вертикальные части не уравновешены.</figcaption></figure>
+<ol>
+<li>Вертикальная сила на кусочек: $T_0\sin\alpha(x+dx)-T_0\sin\alpha(x)$.</li>
+<li>Колебания малые: $\sin\alpha\approx\operatorname{tg}\alpha=u_x$. Сила $\approx T_0\left[u_x(x+dx,t)-u_x(x,t)\right]\approx T_0u_{xx}\,dx$.</li>
+<li>Масса кусочка $\rho\,dx$, ускорение $u_{tt}$. Второй закон Ньютона, плюс внешняя сила $F(x,t)\,dx$:
+$$\rho\,dx\,u_{tt}=T_0u_{xx}\,dx+F\,dx$$</li>
+<li>Делим на $\rho\,dx$:</li>
+</ol>
+<div class="key">$$u_{tt}=a^2u_{xx}+f(x,t),\qquad a^2=\frac{T_0}{\rho},\quad f=\frac F\rho$$</div>
+<p>$a$ — скорость распространения волн по струне. Если внешней силы нет, $f=0$, уравнение однородное.</p>
+<h3>Постановка задач</h3>
+<p><b>Начальные условия</b> (два, потому что вторая производная по $t$):</p>
+$$u(x,0)=\varphi(x)\ \text{— начальная форма},\qquad u_t(x,0)=\psi(x)\ \text{— начальная скорость}$$
+<p><b>Граничные условия</b> на конце $x=0$ (так же на $x=l$):</p>
+<div class="tw"><table><thead><tr><th>Род</th><th>Условие</th><th>Смысл</th></tr></thead><tbody>
+<tr><td>I</td><td>$u(0,t)=\mu(t)$, обычно $0$</td><td>Конец закреплён или движется по закону</td></tr>
+<tr><td>II</td><td>$u_x(0,t)=0$</td><td>Свободный конец (скользит по стержню без трения)</td></tr>
+<tr><td>III</td><td>$u_x-hu=0$</td><td>Упругое закрепление (пружина)</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Задача Коши</b>: бесконечная струна, только начальные условия (билет 16).</li>
+<li><b>Смешанная задача</b>: струна $0\le x\le l$, начальные и граничные условия (билет 19).</li>
+</ul>
+<p>Тем же уравнением описываются продольные колебания стержня, колебания газа в трубе, электрические колебания в проводе.</p>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Почему $\sin\alpha\approx u_x$?</summary><div class="a">При малых углах $\sin\alpha\approx\operatorname{tg}\alpha\approx\alpha$, а $\operatorname{tg}\alpha$ — наклон касательной, то есть $u_x$.</div></details>
+<details class="q"><summary>Почему натяжение считают постоянным?</summary><div class="a">При малых колебаниях длина струны почти не меняется ($\sqrt{1+u_x^2}\approx1$), поэтому по закону Гука натяжение почти не меняется.</div></details>
+<details class="q"><summary>Почему два начальных условия, а в теплопроводности одно?</summary><div class="a">В волновом уравнении $u_{tt}$ — вторая производная по времени, как в законе Ньютона: нужно знать и положение, и скорость. В уравнении теплопроводности только $u_t$.</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 5 ============ -->
+<article class="ticket" id="b5" data-n="5" data-title="Линейное однородное уравнение 2 порядка с постоянными коэффициентами" data-sub="y'' + py' + qy = 0, характеристическое уравнение, различные корни">
+<span class="tag">Билет 5</span>
+<h2>Линейное однородное уравнение 2 порядка с постоянными коэффициентами</h2>
+<div class="short"><b>Кратко</b>Для $y''+py'+qy=0$ ищем решение $y=e^{kx}$ и получаем характеристическое уравнение $k^2+pk+q=0$. Вид ответа зависит от корней: разные вещественные, равные (билет 6) или комплексные (билет 7).</div>
+<p class="mute">В условии билета, видимо, опечатка: уравнение $y''+py'+qy=0$ (у $q$ стоит $y$), $p,q$ — числа.</p>
+<h3>Характеристическое уравнение</h3>
+<p>Ищем решение в виде $y=e^{kx}$: $y'=ke^{kx}$, $y''=k^2e^{kx}$. Подставляем:</p>
+$$e^{kx}\left(k^2+pk+q\right)=0$$
+<p>$e^{kx}\ne0$ никогда, поэтому</p>
+<div class="key">$$k^2+pk+q=0\qquad\text{(характеристическое уравнение)}$$</div>
+<h3>Три случая</h3>
+<div class="tw"><table><thead><tr><th>Корни</th><th>Общее решение</th></tr></thead><tbody>
+<tr><td>$D&gt;0$: $k_1\ne k_2$, вещественные</td><td>$y=C_1e^{k_1x}+C_2e^{k_2x}$</td></tr>
+<tr><td>$D=0$: $k_1=k_2=k$</td><td>$y=(C_1+C_2x)e^{kx}$ (билет 6)</td></tr>
+<tr><td>$D&lt;0$: $k=\alpha\pm i\beta$</td><td>$y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$ (билет 7)</td></tr>
+</tbody></table></div>
+<h3>Случай различных вещественных корней</h3>
+<p>$y_1=e^{k_1x}$ и $y_2=e^{k_2x}$ — решения. Они независимы: $\frac{y_1}{y_2}=e^{(k_1-k_2)x}\ne\text{const}$, или $W=(k_2-k_1)e^{(k_1+k_2)x}\ne0$. Поэтому</p>
+<div class="key">$$y=C_1e^{k_1x}+C_2e^{k_2x}$$</div>
+<div class="ex"><b>Пример.</b> $y''-3y'+2y=0$: $k^2-3k+2=0$, $k_1=1$, $k_2=2$.
+$$y=C_1e^{x}+C_2e^{2x}$$
+С условиями $y(0)=0$, $y'(0)=1$: $C_1+C_2=0$, $C_1+2C_2=1$, отсюда $C_2=1$, $C_1=-1$, $y=e^{2x}-e^x$.</div>
+<figure><svg data-plot="b5" viewBox="0 0 360 220" role="img" aria-label="Решения C1 e^x + C2 e^{2x}"></svg><figcaption>Несколько решений $C_1e^x+C_2e^{2x}$. Синее — $e^{2x}-e^x$ из примера.</figcaption></figure>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Почему ищем именно $e^{kx}$?</summary><div class="a">Производная экспоненты пропорциональна ей самой: $(e^{kx})'=ke^{kx}$. Поэтому после подстановки все слагаемые содержат общий множитель $e^{kx}$, и дифференциальное уравнение превращается в алгебраическое.</div></details>
+<details class="q"><summary>Как найти $C_1,C_2$?</summary><div class="a">Из двух начальных условий $y(x_0)=y_0$, $y'(x_0)=y_1$ получается система двух уравнений.</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 6 ============ -->
+<article class="ticket" id="b6" data-n="6" data-title="Характеристическое уравнение имеет равные (кратные) корни" data-sub="k1 = k2, второе решение x e^{kx}">
+<span class="tag">Билет 6</span>
+<h2>Характеристическое уравнение имеет равные корни</h2>
+<div class="short"><b>Кратко</b>Если $D=0$, корень один: $k=-\frac p2$. Одно решение $e^{kx}$, второе независимое $xe^{kx}$. Общее решение $y=(C_1+C_2x)e^{kx}$.</div>
+<p>$D=p^2-4q=0\Rightarrow k_1=k_2=k=-\frac p2$. Решение $y_1=e^{kx}$ только одно, а нужно два независимых.</p>
+<h3>Второе решение: $y_2=xe^{kx}$</h3>
+<p><b>Проверим подстановкой:</b></p>
+$$y_2'=e^{kx}(1+kx),\qquad y_2''=e^{kx}(2k+k^2x)$$
+$$y_2''+py_2'+qy_2=e^{kx}\left[\left(k^2+pk+q\right)x+(2k+p)\right]$$
+<p>$k^2+pk+q=0$, потому что $k$ корень. $2k+p=0$, потому что $k=-\frac p2$. Значит, скобка равна нулю, и $y_2$ — решение.</p>
+<p><b>Независимость:</b> $\frac{y_2}{y_1}=x\ne\text{const}$; $W=e^{2kx}\ne0$.</p>
+<div class="key">$$y=(C_1+C_2x)\,e^{kx}$$</div>
+<div class="ex"><b>Пример.</b> $y''+2y'+y=0$: $k^2+2k+1=(k+1)^2=0$, $k=-1$ (кратный).
+$$y=(C_1+C_2x)e^{-x}$$</div>
+<figure><svg data-plot="b6" viewBox="0 0 360 220" role="img" aria-label="Решения (C1 + C2 x) e^{-x}"></svg><figcaption>Решения $(C_1+C_2x)e^{-x}$ при разных $C_1,C_2$. Колебаний нет. В механике это <b>критическое затухание</b>: система быстрее всего возвращается в покой без колебаний.</figcaption></figure>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Почему нельзя взять $y=C_1e^{kx}+C_2e^{kx}$?</summary><div class="a">Это $(C_1+C_2)e^{kx}$, по сути одна константа. Функции $e^{kx}$ и $e^{kx}$ зависимы, общего решения так не получить.</div></details>
+<details class="q"><summary>Откуда догадались до $x$?</summary><div class="a">Можно получить методом понижения порядка: ищем $y=u(x)e^{kx}$, после подстановки остаётся $u''=0$, значит $u=C_1+C_2x$.</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 7 ============ -->
+<article class="ticket" id="b7" data-n="7" data-title="Характеристическое уравнение имеет комплексные корни" data-sub="k = α ± iβ, формула Эйлера, затухающие колебания">
+<span class="tag">Билет 7</span>
+<h2>Характеристическое уравнение имеет комплексные корни</h2>
+<div class="short"><b>Кратко</b>При $D&lt;0$ корни $k=\alpha\pm i\beta$. По формуле Эйлера $e^{(\alpha+i\beta)x}=e^{\alpha x}(\cos\beta x+i\sin\beta x)$; её вещественная и мнимая части — два вещественных решения. Общее решение $y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$.</div>
+<p>$D=p^2-4q&lt;0$: $k_{1,2}=\alpha\pm i\beta$, где $\alpha=-\frac p2$, $\beta=\sqrt{q-\frac{p^2}{4}}$.</p>
+<h3>Переход к вещественным решениям</h3>
+<p><b>Формула Эйлера:</b> $e^{i\varphi}=\cos\varphi+i\sin\varphi$. Тогда</p>
+$$e^{(\alpha+i\beta)x}=e^{\alpha x}\cos\beta x+i\,e^{\alpha x}\sin\beta x$$
+<p>Если комплексная функция решает уравнение с вещественными коэффициентами, то её вещественная и мнимая части тоже решения. Получаем</p>
+$$y_1=e^{\alpha x}\cos\beta x,\qquad y_2=e^{\alpha x}\sin\beta x$$
+<p>Они независимы: $\frac{y_2}{y_1}=\operatorname{tg}\beta x\ne\text{const}$.</p>
+<div class="key">$$y=e^{\alpha x}\left(C_1\cos\beta x+C_2\sin\beta x\right)$$</div>
+<div class="ex"><b>Пример 1.</b> $y''+2y'+5y=0$: $k^2+2k+5=0$, $D=4-20=-16$, $k=\frac{-2\pm4i}{2}=-1\pm2i$.
+$$y=e^{-x}(C_1\cos2x+C_2\sin2x)$$
+<b>Пример 2.</b> $y''+4y=0$: $k^2=-4$, $k=\pm2i$, $\alpha=0$.
+$$y=C_1\cos2x+C_2\sin2x\quad\text{(гармонические колебания)}$$</div>
+<figure><svg data-plot="b7" viewBox="0 0 360 220" role="img" aria-label="Затухающие колебания"></svg><figcaption>$\alpha&lt;0$: <b>затухающие колебания</b> $e^{\alpha x}\cos\beta x$ внутри «огибающей» $\pm e^{\alpha x}$ (пунктир). Здесь $\alpha=-\frac14$, $\beta=2$. При $\alpha=0$ колебания не затухают, при $\alpha&gt;0$ растут.</figcaption></figure>
+<h3>Смысл $\alpha$ и $\beta$</h3>
+<ul><li>$\beta$ — частота колебаний (период $\frac{2\pi}{\beta}$).</li><li>$\alpha$ — скорость затухания ($\alpha&lt;0$) или роста ($\alpha&gt;0$).</li></ul>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Почему берём только $\alpha+i\beta$, а не оба корня?</summary><div class="a">Второй корень $\alpha-i\beta$ даёт те же вещественные и мнимые части (с точностью до знака). Новых решений он не добавляет.</div></details>
+<details class="q"><summary>Откуда формула Эйлера?</summary><div class="a">Из рядов Тейлора: $e^{i\varphi}=\sum\frac{(i\varphi)^n}{n!}$. Чётные степени дают ряд косинуса, нечётные — $i\cdot$ ряд синуса.</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 8 ============ -->
+<article class="ticket" id="b8" data-n="8" data-title="Постановка задач для уравнения параболического типа, физический смысл (теплопроводность)" data-sub="вывод уравнения теплопроводности, закон Фурье, условия I, II, III рода">
+<span class="tag">Билет 8</span>
+<h2>Уравнение параболического типа: постановка задач и физический смысл</h2>
+<div class="short"><b>Кратко</b>Закон Фурье (тепло течёт от горячего к холодному, поток $q=-ku_x$) плюс баланс тепла в кусочке стержня дают $u_t=a^2u_{xx}+f$, $a^2=\frac{k}{c\rho}$. Нужно одно начальное условие (температура в начале) и граничные условия на концах.</div>
+<h3>Тип</h3>
+<p>$u_t=a^2u_{xx}$: при старших производных только $u_{xx}$, $a_{12}=a_{22}=0$, $D=0$ — <b>параболическое</b>.</p>
+<h3>Вывод уравнения теплопроводности</h3>
+<p>Тонкий стержень с теплоизолированной боковой поверхностью, $u(x,t)$ — температура. $c$ — удельная теплоёмкость, $\rho$ — плотность, $k$ — теплопроводность, $S$ — площадь сечения.</p>
+<figure><svg viewBox="0 0 360 150" role="img" aria-label="Тепловые потоки через кусочек стержня">
+<rect x="20" y="50" width="320" height="44" rx="8" fill="var(--paper)" stroke="var(--line)"/>
+<rect x="140" y="50" width="80" height="44" fill="none" stroke="var(--blue)" stroke-width="3"/>
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>
+<line x1="92" y1="72" x2="136" y2="72" stroke="var(--red)" stroke-width="3" marker-end="url(#ar2)"/>
+<line x1="222" y1="72" x2="268" y2="72" stroke="var(--red)" stroke-width="3" marker-end="url(#ar2)"/>
+<text x="84" y="40" class="lbl">q(x)</text><text x="230" y="40" class="lbl">q(x+dx)</text>
+<text x="166" y="124" class="lbl">dx</text>
+<text x="20" y="140">горячее</text><text x="290" y="140">холоднее</text>
+</svg><figcaption>Если в кусочек втекает больше тепла, чем вытекает, он нагревается.</figcaption></figure>
+<ol>
+<li><b>Закон Фурье:</b> поток тепла $q=-k\,u_x$ (минус: тепло течёт туда, где холоднее).</li>
+<li>За время $dt$ в кусочек $[x,x+dx]$ поступает тепло
+$$\left[q(x)-q(x+dx)\right]S\,dt\approx-q_x\,dx\,S\,dt=k\,u_{xx}\,dx\,S\,dt$$</li>
+<li>Плюс тепло от источников $F(x,t)\,dx\,S\,dt$.</li>
+<li>Это тепло идёт на нагрев: $c\,\rho\,S\,dx\,du=c\rho\,S\,dx\,u_t\,dt$.</li>
+<li>Приравниваем и делим на $c\rho S\,dx\,dt$:</li>
+</ol>
+<div class="key">$$u_t=a^2u_{xx}+f(x,t),\qquad a^2=\frac{k}{c\rho},\quad f=\frac{F}{c\rho}$$</div>
+<figure><svg data-plot="b8" viewBox="0 0 360 220" role="img" aria-label="Остывание стержня"></svg><figcaption>Решение $u=e^{-\pi^2t}\sin\pi x$ при $t=0;\ 0{,}05;\ 0{,}1;\ 0{,}2$: стержень с холодными концами остывает, форма сглаживается.</figcaption></figure>
+<h3>Постановка задач</h3>
+<p><b>Начальное условие</b> (одно, первая производная по $t$): $u(x,0)=\varphi(x)$ — начальная температура.</p>
+<div class="tw"><table><thead><tr><th>Род</th><th>Условие на конце $x=0$</th><th>Смысл</th></tr></thead><tbody>
+<tr><td>I (Дирихле)</td><td>$u(0,t)=\mu(t)$</td><td>Задана температура конца</td></tr>
+<tr><td>II (Неймана)</td><td>$-k\,u_x(0,t)=q(t)$</td><td>Задан тепловой поток; $u_x=0$ — конец теплоизолирован</td></tr>
+<tr><td>III (Робена)</td><td>$u_x=h\,(u-u_{\text{ср}})$</td><td>Теплообмен с окружающей средой (закон Ньютона)</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Задача Коши:</b> бесконечный стержень, только начальное условие.</li>
+<li><b>Смешанная (начально-краевая) задача:</b> стержень $[0,l]$, начальное и граничные условия. Решается методом Фурье (билет 15).</li>
+</ul>
+<p><b>Физический смысл и свойства:</b> выравнивание температуры, диффузия вещества (тот же вид уравнения). Решение со временем сглаживается и стремится к равновесию. Процесс необратим.</p>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Почему в законе Фурье минус?</summary><div class="a">Если температура растёт вправо ($u_x&gt;0$), тепло течёт влево, то есть поток отрицательный.</div></details>
+<details class="q"><summary>Чем отличается от волнового уравнения?</summary><div class="a">Первая производная по времени вместо второй. Нет волн и колебаний, есть только затухание и выравнивание. Нужно одно начальное условие вместо двух.</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 9 ============ -->
+<article class="ticket" id="b9" data-n="9" data-title="Комплексные числа: действия, геометрическое изображение, степень, корень" data-sub="модуль, аргумент, тригонометрическая форма, формула Муавра">
+<span class="tag">Билет 9</span>
+<h2>Комплексные числа</h2>
+<div class="short"><b>Кратко</b>$z=a+bi$, $i^2=-1$. Число изображается точкой $(a,b)$ на плоскости. Модуль $r=\sqrt{a^2+b^2}$, аргумент $\varphi$ — угол. В форме $r(\cos\varphi+i\sin\varphi)$ удобно умножать (модули перемножаются, углы складываются), возводить в степень (Муавр) и извлекать корни.</div>
+<h3>Алгебраическая форма $z=a+bi$</h3>
+<p>$a=\operatorname{Re}z$ — вещественная часть, $b=\operatorname{Im}z$ — мнимая, $i^2=-1$. Сопряжённое: $\bar z=a-bi$.</p>
+<ul>
+<li>Сложение: $(a+bi)+(c+di)=(a+c)+(b+d)i$.</li>
+<li>Умножение: $(a+bi)(c+di)=(ac-bd)+(ad+bc)i$ (раскрываем скобки, $i^2=-1$).</li>
+<li>Деление: умножаем числитель и знаменатель на сопряжённое к знаменателю: $z\bar z=a^2+b^2$ — вещественное.</li>
+</ul>
+<div class="ex"><b>Пример.</b>
+$$\frac{3+4i}{1-2i}=\frac{(3+4i)(1+2i)}{(1-2i)(1+2i)}=\frac{3+6i+4i+8i^2}{1+4}=\frac{-5+10i}{5}=-1+2i$$</div>
+<h3>Геометрия и тригонометрическая форма</h3>
+<p>Модуль $r=|z|=\sqrt{a^2+b^2}$ — расстояние до нуля. Аргумент $\varphi$ — угол от оси $Ox$: $\cos\varphi=\frac ar$, $\sin\varphi=\frac br$ (четверть определяется знаками $a,b$).</p>
+<div class="key">$$z=r(\cos\varphi+i\sin\varphi)=re^{i\varphi}$$</div>
+<figure><svg data-plot="b9" viewBox="0 0 360 300" role="img" aria-label="Комплексная плоскость"></svg><figcaption>Синее: $z=3+4i$, $r=5$, $\varphi=\operatorname{arctg}\frac43\approx53{,}1^\circ$. Красные точки: три корня $\sqrt[3]{-8}$ на окружности радиуса 2 — вершины правильного треугольника.</figcaption></figure>
+<h3>Умножение, степень, корень</h3>
+$$z_1z_2=r_1r_2\left(\cos(\varphi_1+\varphi_2)+i\sin(\varphi_1+\varphi_2)\right),\qquad\frac{z_1}{z_2}=\frac{r_1}{r_2}\left(\cos(\varphi_1-\varphi_2)+i\sin(\varphi_1-\varphi_2)\right)$$
+<p><b>Формула Муавра:</b></p>
+<div class="key">$$z^n=r^n(\cos n\varphi+i\sin n\varphi)$$</div>
+<p><b>Корень $n$-й степени</b> имеет ровно $n$ значений:</p>
+<div class="key">$$\sqrt[n]z=\sqrt[n]r\left(\cos\frac{\varphi+2\pi k}{n}+i\sin\frac{\varphi+2\pi k}{n}\right),\quad k=0,1,\dots,n-1$$</div>
+<div class="ex"><b>Степень.</b> $(1+i)^8$: $r=\sqrt2$, $\varphi=\frac\pi4$. $(\sqrt2)^8\left(\cos2\pi+i\sin2\pi\right)=16$.<br>
+<b>Корень.</b> $\sqrt[3]{-8}$: $r=8$, $\varphi=\pi$. $\sqrt[3]8=2$, углы $\frac{\pi+2\pi k}{3}=\frac\pi3,\ \pi,\ \frac{5\pi}3$:
+$$1+i\sqrt3,\qquad-2,\qquad1-i\sqrt3$$</div>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Зачем комплексные числа в дифференциальных уравнениях?</summary><div class="a">Когда характеристическое уравнение имеет $D&lt;0$, корни комплексные $\alpha\pm i\beta$, и через формулу Эйлера получаются решения $e^{\alpha x}\cos\beta x$, $e^{\alpha x}\sin\beta x$ (билет 7).</div></details>
+<details class="q"><summary>Почему у корня $n$ значений?</summary><div class="a">Углы $\varphi$ и $\varphi+2\pi k$ дают одно и то же число, а после деления на $n$ получаются разные углы. Различных значений ровно $n$, дальше они повторяются.</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 10 ============ -->
+<article class="ticket" id="b10" data-n="10" data-title="Периодические функции. Гармоника. Тригонометрическая система и её ортогональность" data-sub="период, амплитуда, частота, фаза, интегралы произведений синусов и косинусов">
+<span class="tag">Билет 10</span>
+<h2>Периодические функции. Гармоника. Ортогональность тригонометрической системы</h2>
+<div class="short"><b>Кратко</b>Периодическая функция повторяется через $T$. Гармоника — $A\sin(\omega x+\varphi)$. Система $1,\cos x,\sin x,\cos2x,\sin2x,\dots$ ортогональна на $[-\pi,\pi]$: интеграл произведения любых двух разных функций равен нулю. На этом держатся формулы коэффициентов Фурье.</div>
+<h3>Периодические функции</h3>
+<p>$f$ <b>периодическая</b> с периодом $T&gt;0$, если $f(x+T)=f(x)$ для всех $x$. Наименьший такой $T$ — основной период.</p>
+<ul>
+<li>$\sin x$, $\cos x$: период $2\pi$; $\operatorname{tg}x$: $\pi$; $\sin\omega x$: $\frac{2\pi}{\omega}$.</li>
+<li>Сумма функций с периодом $T$ тоже имеет период $T$.</li>
+<li>Интеграл по любому отрезку длины $T$ одинаков: $\int_a^{a+T}f\,dx=\int_0^Tf\,dx$.</li>
+</ul>
+<h3>Гармоника</h3>
+<div class="key">$$y=A\sin(\omega x+\varphi)$$</div>
+<p>$A$ — амплитуда, $\omega$ — частота, $\varphi$ — начальная фаза, период $T=\frac{2\pi}{\omega}$. Раскрывая синус суммы:</p>
+$$A\sin(\omega x+\varphi)=a\cos\omega x+b\sin\omega x,\quad a=A\sin\varphi,\ b=A\cos\varphi,\ A=\sqrt{a^2+b^2}$$
+<figure><svg data-plot="b10" viewBox="0 0 360 220" role="img" aria-label="Гармоники sin x, sin 2x, sin 3x"></svg><figcaption>Гармоники $\sin x$, $\sin2x$, $\sin3x$ на одном периоде $[0;2\pi]$. У $n$-й гармоники $n$ полных колебаний.</figcaption></figure>
+<h3>Тригонометрическая система и ортогональность</h3>
+<p>Система: $1,\ \cos x,\ \sin x,\ \cos2x,\ \sin2x,\ \dots,\ \cos nx,\ \sin nx,\dots$</p>
+<p>Функции $f,g$ <b>ортогональны</b> на $[a,b]$, если $\int_a^bf\,g\,dx=0$. Это аналог перпендикулярных векторов: интеграл играет роль скалярного произведения.</p>
+<div class="key">$$\int_{-\pi}^{\pi}\cos mx\cos nx\,dx=\int_{-\pi}^{\pi}\sin mx\sin nx\,dx=0\ (m\ne n),\qquad\int_{-\pi}^{\pi}\sin mx\cos nx\,dx=0$$</div>
+$$\int_{-\pi}^{\pi}\cos^2nx\,dx=\int_{-\pi}^{\pi}\sin^2nx\,dx=\pi,\qquad\int_{-\pi}^{\pi}1\,dx=2\pi$$
+<p><b>Доказательство</b> (переводим произведение в сумму):</p>
+$$\cos mx\cos nx=\tfrac12\left[\cos(m-n)x+\cos(m+n)x\right],\qquad\int_{-\pi}^{\pi}\cos kx\,dx=\frac{2\sin k\pi}{k}=0\ (k\ne0)$$
+<p>Аналогично $\sin mx\sin nx=\frac12[\cos(m-n)x-\cos(m+n)x]$. Интеграл $\sin mx\cos nx$ равен 0, потому что это нечётная функция на симметричном отрезке.</p>
+<p>На отрезке $[-l,l]$ ортогональна система $1,\cos\frac{\pi x}{l},\sin\frac{\pi x}{l},\dots$; квадраты дают $l$.</p>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Зачем нужна ортогональность?</summary><div class="a">Чтобы найти коэффициенты ряда Фурье: умножаем ряд на $\cos mx$ (или $\sin mx$) и интегрируем, все слагаемые кроме одного исчезают. Так же из ортогональности получается, что разложение единственно.</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 11 ============ -->
+<article class="ticket" id="b11" data-n="11" data-title="Разложение функции в ряд Фурье. Теорема Дирихле" data-sub="коэффициенты a_n, b_n, условия разложимости, сходимость в точках разрыва">
+<span class="tag">Билет 11</span>
+<h2>Разложение функции в ряд Фурье</h2>
+<div class="short"><b>Кратко</b>$2\pi$-периодическую функцию записывают как сумму гармоник. Коэффициенты находят через ортогональность. По теореме Дирихле кусочно-гладкая (кусочно-монотонная) функция раскладывается: ряд сходится к $f(x)$ в точках непрерывности и к среднему $\frac{f(x-0)+f(x+0)}{2}$ в точках разрыва.</div>
+<div class="key">$$f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}\left(a_n\cos nx+b_n\sin nx\right)$$
+$$a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,dx,\qquad b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,dx$$</div>
+<h3>Откуда формулы</h3>
+<p>Умножаем ряд на $\cos mx$ и интегрируем по $[-\pi,\pi]$. По ортогональности (билет 10) остаётся только $a_m\int\cos^2mx\,dx=a_m\pi$. Отсюда $a_m=\frac1\pi\int f\cos mx\,dx$. Так же для $b_m$. При $m=0$: $\int f\,dx=\frac{a_0}{2}\cdot2\pi$, поэтому $a_0$ делится на 2 и формула общая.</p>
+<h3>Теорема Дирихле (какая функция раскладывается)</h3>
+<p>Если $f$ имеет период $2\pi$ и на $[-\pi,\pi]$:</p>
+<ol><li>кусочно-непрерывна: конечное число разрывов, все 1-го рода (есть конечные пределы слева и справа);</li><li>кусочно-монотонна: конечное число экстремумов,</li></ol>
+<p>то ряд Фурье сходится в каждой точке, и его сумма:</p>
+<ul><li>$S(x)=f(x)$ в точках непрерывности;</li><li>$S(x)=\frac{f(x-0)+f(x+0)}{2}$ в точках разрыва;</li><li>на концах: $S(\pm\pi)=\frac{f(-\pi+0)+f(\pi-0)}{2}$.</li></ul>
+<div class="ex"><b>Пример.</b> $f=-1$ при $-\pi&lt;x&lt;0$, $f=1$ при $0&lt;x&lt;\pi$ («ступенька»). Функция нечётная, $a_n=0$.
+$$b_n=\frac2\pi\int_0^\pi\sin nx\,dx=\frac{2}{\pi n}\left(1-\cos n\pi\right)=\frac{2\left(1-(-1)^n\right)}{\pi n}$$
+$b_n=\frac{4}{\pi n}$ при нечётном $n$, 0 при чётном:
+$$f(x)=\frac4\pi\left(\sin x+\frac{\sin3x}{3}+\frac{\sin5x}{5}+\dots\right)$$
+В точке разрыва $x=0$ ряд даёт $0=\frac{-1+1}{2}$, как и обещает теорема.</div>
+<figure><svg data-plot="b11" viewBox="0 0 360 220" role="img" aria-label="Частичные суммы ряда Фурье ступеньки"></svg><figcaption>Частичные суммы: 1 слагаемое (серая), 3 (красная), 15 (синяя). Чем больше гармоник, тем ближе к ступеньке. Выброс около разрыва (≈9%) не исчезает — <b>явление Гиббса</b>.</figcaption></figure>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Почему в ряду $\frac{a_0}{2}$, а не $a_0$?</summary><div class="a">Чтобы формула $a_n=\frac1\pi\int f\cos nx\,dx$ работала и при $n=0$: $\int1^2dx=2\pi$, а не $\pi$.</div></details>
+<details class="q"><summary>Что значит знак $\sim$?</summary><div class="a">Это ряд, построенный по функции. Равенство выполняется, только если выполнены условия теоремы, и только в точках непрерывности.</div></details>
+<details class="q"><summary>Что такое $a_0/2$ по смыслу?</summary><div class="a">Среднее значение функции за период: $\frac{a_0}{2}=\frac{1}{2\pi}\int_{-\pi}^{\pi}f\,dx$.</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 12 ============ -->
+<article class="ticket" id="b12" data-n="12" data-title="Ряд Фурье для чётных функций" data-sub="ряд по косинусам, b_n = 0, пример |x|">
+<span class="tag">Билет 12</span>
+<h2>Ряд Фурье для чётных функций</h2>
+<div class="short"><b>Кратко</b>Для чётной функции все $b_n=0$, остаётся ряд по косинусам, а интегралы считают по половине отрезка с множителем 2.</div>
+<p>$f$ чётная: $f(-x)=f(x)$, график симметричен относительно оси $Oy$.</p>
+<ul><li>$f\cos nx$ — чётная (чётная × чётная), $\int_{-\pi}^{\pi}=2\int_0^\pi$.</li><li>$f\sin nx$ — нечётная (чётная × нечётная), интеграл по $[-\pi,\pi]$ равен 0.</li></ul>
+<div class="key">$$b_n=0,\qquad a_n=\frac2\pi\int_0^\pi f(x)\cos nx\,dx,\qquad f(x)=\frac{a_0}{2}+\sum_{n=1}^{\infty}a_n\cos nx$$</div>
+<div class="ex"><b>Пример.</b> $f(x)=|x|$ на $[-\pi,\pi]$.
+$$a_0=\frac2\pi\int_0^\pi x\,dx=\frac2\pi\cdot\frac{\pi^2}{2}=\pi$$
+По частям ($u=x$, $dv=\cos nx\,dx$):
+$$a_n=\frac2\pi\left[\frac{x\sin nx}{n}\Big|_0^\pi-\int_0^\pi\frac{\sin nx}{n}dx\right]=\frac2\pi\cdot\frac{\cos nx}{n^2}\Big|_0^\pi=\frac{2\left((-1)^n-1\right)}{\pi n^2}$$
+$a_n=-\frac{4}{\pi n^2}$ при нечётном $n$, 0 при чётном:
+$$|x|=\frac\pi2-\frac4\pi\left(\cos x+\frac{\cos3x}{9}+\frac{\cos5x}{25}+\dots\right)$$
+Проверка при $x=0$: $\frac\pi2-\frac4\pi\cdot\frac{\pi^2}{8}=0$ ✓ (сумма $1+\frac19+\frac1{25}+\dots=\frac{\pi^2}{8}$).</div>
+<figure><svg data-plot="b12" viewBox="0 0 360 220" role="img" aria-label="Ряд Фурье для |x|"></svg><figcaption>Продолженная периодически $|x|$ («пила-треугольник», серая) и частичная сумма из 3 косинусов (синяя). Сходится быстро: коэффициенты убывают как $\frac1{n^2}$.</figcaption></figure>
+<p><b>Чётное продолжение.</b> Функцию, заданную на $[0,\pi]$, можно продолжить чётно на $[-\pi,0]$ и разложить только по косинусам.</p>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Почему коэффициенты убывают быстрее, чем у ступеньки?</summary><div class="a">$|x|$ непрерывна (при продолжении нет скачков), поэтому коэффициенты $\sim\frac1{n^2}$. У ступеньки есть разрывы, там $\sim\frac1n$.</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 13 ============ -->
+<article class="ticket" id="b13" data-n="13" data-title="Ряд Фурье для нечётных функций" data-sub="ряд по синусам, a_n = 0, пример f(x) = x">
+<span class="tag">Билет 13</span>
+<h2>Ряд Фурье для нечётных функций</h2>
+<div class="short"><b>Кратко</b>Для нечётной функции все $a_n=0$ (включая $a_0$), остаётся ряд по синусам. Именно ряд по синусам используется в методе Фурье для струны и стержня с закреплёнными концами.</div>
+<p>$f$ нечётная: $f(-x)=-f(x)$, график симметричен относительно начала координат.</p>
+<ul><li>$f\cos nx$ — нечётная, интеграл равен 0, поэтому $a_n=0$.</li><li>$f\sin nx$ — чётная (нечётная × нечётная).</li></ul>
+<div class="key">$$a_n=0,\qquad b_n=\frac2\pi\int_0^\pi f(x)\sin nx\,dx,\qquad f(x)=\sum_{n=1}^{\infty}b_n\sin nx$$</div>
+<div class="ex"><b>Пример.</b> $f(x)=x$ на $(-\pi,\pi)$. По частям ($u=x$, $dv=\sin nx\,dx$):
+$$b_n=\frac2\pi\left[-\frac{x\cos nx}{n}\Big|_0^\pi+\int_0^\pi\frac{\cos nx}{n}dx\right]=\frac2\pi\cdot\left(-\frac{\pi\cos n\pi}{n}\right)=\frac{2(-1)^{n+1}}{n}$$
+$$x=2\left(\sin x-\frac{\sin2x}{2}+\frac{\sin3x}{3}-\dots\right)$$
+При $x=\pi$ ряд даёт 0 — среднее значений $\pi$ и $-\pi$ на разрыве.</div>
+<figure><svg data-plot="b13" viewBox="0 0 360 220" role="img" aria-label="Ряд Фурье для x"></svg><figcaption>Периодическое продолжение $f(x)=x$ («пила», серая) и частичные суммы из 3 (красная) и 12 (синяя) синусов.</figcaption></figure>
+<p><b>Нечётное продолжение.</b> Функцию на $[0,l]$ продолжают нечётно и раскладывают по синусам $\sin\frac{n\pi x}{l}$. Каждый синус равен нулю при $x=0$ и $x=l$, поэтому такой ряд подходит для задач с условиями $u(0,t)=u(l,t)=0$ (билеты 15, 19).</p>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Почему $a_0=0$?</summary><div class="a">Интеграл нечётной функции по симметричному отрезку равен нулю: площади слева и справа одинаковы по величине и разного знака. Среднее значение 0.</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 14 ============ -->
+<article class="ticket" id="b14" data-n="14" data-title="Ряды Фурье для функций с произвольным периодом 2l" data-sub="замена переменной, f(x + 2l) = f(x), коэффициенты с 1/l">
+<span class="tag">Билет 14</span>
+<h2>Ряд Фурье для функций с любым периодом</h2>
+<div class="short"><b>Кратко</b>Если период $2l$, заменой $t=\frac{\pi x}{l}$ сводим к периоду $2\pi$. В итоге в формулах $nx$ заменяется на $\frac{n\pi x}{l}$, а $\frac1\pi$ — на $\frac1l$.</div>
+<p>Пусть $f(x+2l)=f(x)$, то есть период $T=2l$.</p>
+<h3>Вывод</h3>
+<ol>
+<li>Замена $x=\frac{l}{\pi}t$, то есть $t=\frac{\pi x}{l}$. Функция $g(t)=f\!\left(\frac{lt}{\pi}\right)$.</li>
+<li>Проверим период: $g(t+2\pi)=f\!\left(\frac{lt}{\pi}+2l\right)=f\!\left(\frac{lt}{\pi}\right)=g(t)$. Значит $g$ имеет период $2\pi$.</li>
+<li>Раскладываем $g$ в обычный ряд: $g(t)=\frac{a_0}{2}+\sum(a_n\cos nt+b_n\sin nt)$, $a_n=\frac1\pi\int_{-\pi}^{\pi}g(t)\cos nt\,dt$.</li>
+<li>Возвращаемся к $x$: $t=\frac{\pi x}{l}$, $dt=\frac\pi l dx$, пределы $t=\pm\pi\leftrightarrow x=\pm l$.</li>
+</ol>
+<div class="key">$$f(x)=\frac{a_0}{2}+\sum_{n=1}^\infty\left(a_n\cos\frac{n\pi x}{l}+b_n\sin\frac{n\pi x}{l}\right)$$
+$$a_n=\frac1l\int_{-l}^{l}f(x)\cos\frac{n\pi x}{l}dx,\qquad b_n=\frac1l\int_{-l}^{l}f(x)\sin\frac{n\pi x}{l}dx$$</div>
+<p>Для чётной функции: $b_n=0$, $a_n=\frac2l\int_0^l f\cos\frac{n\pi x}{l}dx$. Для нечётной: $a_n=0$, $b_n=\frac2l\int_0^lf\sin\frac{n\pi x}{l}dx$.</p>
+<div class="ex"><b>Пример.</b> $f(x)=x$ на $(-1,1)$, период 2, $l=1$. Нечётная:
+$$b_n=2\int_0^1x\sin n\pi x\,dx=2\left[-\frac{x\cos n\pi x}{n\pi}\Big|_0^1+\int_0^1\frac{\cos n\pi x}{n\pi}dx\right]=\frac{2(-1)^{n+1}}{n\pi}$$
+$$x=\frac2\pi\left(\sin\pi x-\frac{\sin2\pi x}{2}+\frac{\sin3\pi x}{3}-\dots\right)$$</div>
+<figure><svg data-plot="b14" viewBox="0 0 360 220" role="img" aria-label="Ряд Фурье с периодом 2"></svg><figcaption>$f(x)=x$ с периодом 2 и частичная сумма из 8 гармоник $\sin n\pi x$.</figcaption></figure>
+<p class="mute">Если в билете период 1 ($f(x+1)=f(x)$): это $2l=1$, $l=\frac12$, гармоники $\cos2\pi nx$, $\sin2\pi nx$, коэффициенты $a_n=2\int_{-1/2}^{1/2}f\cos2\pi nx\,dx$.</p>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Откуда $\frac1l$ вместо $\frac1\pi$?</summary><div class="a">При замене $dt=\frac\pi l dx$: $\frac1\pi\int g\cos nt\,dt=\frac1\pi\cdot\frac\pi l\int f\cos\frac{n\pi x}{l}dx=\frac1l\int\dots$</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 15 ============ -->
+<article class="ticket" id="b15" data-n="15" data-title="Метод Фурье для уравнения теплопроводности" data-sub="разделение переменных, собственные значения, ряд с экспонентами">
+<span class="tag">Билет 15</span>
+<h2>Метод Фурье для уравнения теплопроводности</h2>
+<div class="short"><b>Кратко</b>Ищем $u=X(x)T(t)$, переменные разделяются: $X''+\lambda X=0$ с условиями на концах даёт $X_n=\sin\frac{n\pi x}{l}$, $\lambda_n=\left(\frac{n\pi}{l}\right)^2$; для $T$ получаем экспоненту. Ответ — ряд, коэффициенты $b_n$ — коэффициенты Фурье начальной температуры.</div>
+<p><b>Задача:</b></p>
+$$u_t=a^2u_{xx},\quad 0\lt x\lt l,\ t\gt0;\qquad u(0,t)=u(l,t)=0;\qquad u(x,0)=\varphi(x)$$
+<h3>1. Разделение переменных</h3>
+<p>$u=X(x)T(t)$: $XT'=a^2X''T$. Делим на $a^2XT$:</p>
+$$\frac{T'}{a^2T}=\frac{X''}{X}=-\lambda$$
+<p>Слева только $t$, справа только $x$ — значит, обе части равны константе.</p>
+<h3>2. Задача Штурма–Лиувилля для $X$</h3>
+$$X''+\lambda X=0,\qquad X(0)=X(l)=0$$
+<ul>
+<li>$\lambda&lt;0$: $X=C_1e^{kx}+C_2e^{-kx}$, условия дают $C_1=C_2=0$.</li>
+<li>$\lambda=0$: $X=C_1x+C_2$, тоже только $X\equiv0$.</li>
+<li>$\lambda&gt;0$: $X=C_1\cos\sqrt\lambda x+C_2\sin\sqrt\lambda x$; $X(0)=0\Rightarrow C_1=0$; $X(l)=0\Rightarrow\sin\sqrt\lambda\,l=0\Rightarrow\sqrt\lambda\,l=n\pi$.</li>
+</ul>
+<div class="key">$$\lambda_n=\left(\frac{n\pi}{l}\right)^2,\qquad X_n=\sin\frac{n\pi x}{l}$$</div>
+<h3>3. Уравнение для $T$</h3>
+$$T_n'+a^2\lambda_nT_n=0\;\Rightarrow\;T_n=b_ne^{-\left(\frac{an\pi}{l}\right)^2t}$$
+<h3>4. Сумма и начальное условие</h3>
+<div class="key">$$u(x,t)=\sum_{n=1}^{\infty}b_n\,e^{-\left(\frac{an\pi}{l}\right)^2t}\sin\frac{n\pi x}{l},\qquad b_n=\frac2l\int_0^l\varphi(x)\sin\frac{n\pi x}{l}dx$$</div>
+<p>При $t=0$ экспоненты равны 1, и $\varphi=\sum b_n\sin\frac{n\pi x}{l}$ — ряд Фурье по синусам (билет 13).</p>
+<div class="ex"><b>Пример (лаба 3).</b> $u_t=4u_{xx}$, $l=4$, $u(x,0)=21\sin2\pi x$. $\frac{n\pi}{4}=2\pi\Rightarrow n=8$, $b_8=21$, остальные 0. Показатель: $4\cdot(2\pi)^2=16\pi^2$.
+$$u=21e^{-16\pi^2t}\sin2\pi x$$</div>
+<figure><svg data-plot="b15" viewBox="0 0 360 220" role="img" aria-label="Затухание гармоник"></svg><figcaption>$u=e^{-t}\sin x+\frac12e^{-25t}\sin5x$ ($a=1$, $l=\pi$) при $t=0;\ 0{,}03;\ 0{,}1;\ 0{,}5$. Высокая гармоника гаснет в 25 раз быстрее: профиль быстро сглаживается.</figcaption></figure>
+<p><b>Смысл:</b> каждая гармоника затухает со скоростью $\left(\frac{an\pi}{l}\right)^2$; высокие ($n$ большое) — быстрее. При $t\to\infty$ $u\to0$: стержень остывает до температуры концов.</p>
+<p><b>Если есть источник</b> ($u_t=a^2u_{xx}+f$, лаба 4): ищем $u=\sum T_n(t)\sin\frac{n\pi x}{l}$, раскладываем $f$ по тем же синусам и решаем для каждого $T_n$ ОДУ $T_n'+\left(\frac{an\pi}{l}\right)^2T_n=f_n(t)$.</p>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Почему константа обозначена $-\lambda$?</summary><div class="a">Для удобства: при $\lambda&gt;0$ уравнение $X''+\lambda X=0$ даёт синусы. Можно было бы назвать $\lambda$, тогда положительными были бы не те значения.</div></details>
+<details class="q"><summary>Зачем ряд, а не одно слагаемое?</summary><div class="a">Одно слагаемое удовлетворяет только начальному условию вида $\sin\frac{n\pi x}{l}$. Для произвольной $\varphi$ нужна сумма (принцип суперпозиции: уравнение линейное).</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 16 ============ -->
+<article class="ticket" id="b16" data-n="16" data-title="Задача Коши для волнового уравнения. Формула Даламбера (бесконечная струна)" data-sub="бегущие волны, замена ξ = x − at, η = x + at">
+<span class="tag">Билет 16</span>
+<h2>Задача Коши для уравнения колебаний бесконечной струны. Формула Даламбера</h2>
+<div class="short"><b>Кратко</b>Решение волнового уравнения на всей прямой — сумма двух волн, бегущих влево и вправо со скоростью $a$: $u=F(x-at)+G(x+at)$. Из начальных условий получается формула Даламбера.</div>
+<p><b>Задача:</b></p>
+$$u_{tt}=a^2u_{xx},\quad-\infty\lt x\lt\infty,\ t\gt0;\qquad u(x,0)=\varphi(x),\quad u_t(x,0)=\psi(x)$$
+<h3>1. Замена переменных</h3>
+<p>$\xi=x-at$, $\eta=x+at$. По правилу цепочки:</p>
+$$u_x=u_\xi+u_\eta,\qquad u_{xx}=u_{\xi\xi}+2u_{\xi\eta}+u_{\eta\eta}$$
+$$u_t=-a\,u_\xi+a\,u_\eta,\qquad u_{tt}=a^2\left(u_{\xi\xi}-2u_{\xi\eta}+u_{\eta\eta}\right)$$
+$$u_{tt}-a^2u_{xx}=-4a^2u_{\xi\eta}=0\;\Rightarrow\;u_{\xi\eta}=0$$
+<h3>2. Общее решение</h3>
+<p>$u_{\xi\eta}=0$: интегрируем по $\eta$ — $u_\xi=f(\xi)$; по $\xi$ — $u=F(\xi)+G(\eta)$:</p>
+<div class="key">$$u=F(x-at)+G(x+at)$$</div>
+<p>$F(x-at)$ — волна, бегущая вправо со скоростью $a$; $G(x+at)$ — влево.</p>
+<h3>3. Начальные условия</h3>
+$$F(x)+G(x)=\varphi(x),\qquad-aF'(x)+aG'(x)=\psi(x)\;\Rightarrow\;-F(x)+G(x)=\frac1a\int_{0}^{x}\psi(s)\,ds+C$$
+<p>Складываем и вычитаем: $G=\frac\varphi2+\frac1{2a}\int_0^x\psi+\frac C2$, $F=\frac\varphi2-\frac1{2a}\int_0^x\psi-\frac C2$. Подставляем $F(x-at)$ и $G(x+at)$, константы сокращаются:</p>
+<div class="key">$$u(x,t)=\frac{\varphi(x-at)+\varphi(x+at)}{2}+\frac1{2a}\int_{x-at}^{x+at}\psi(s)\,ds$$</div>
+<div class="ex"><b>Пример.</b> $\varphi=e^{-x^2}$, $\psi=0$, $a=1$:
+$$u=\frac{e^{-(x-t)^2}+e^{-(x+t)^2}}{2}$$</div>
+<figure><svg data-plot="b16" viewBox="0 0 360 220" role="img" aria-label="Распад начального горба на две волны"></svg><figcaption>Начальный горб (серый, $t=0$) распадается на два вдвое меньших, которые расходятся со скоростью $a$: $t=1$ (красный), $t=3$ (синий).</figcaption></figure>
+<p><b>Смысл:</b> возмущение распространяется с конечной скоростью $a$. Значение $u(x,t)$ зависит только от начальных данных на отрезке $[x-at,\,x+at]$ (область зависимости).</p>
+<p><b>Конечная струна</b> (лаба 5): начальные данные продолжают нечётно относительно концов и применяют ту же формулу (метод отражений).</p>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Почему делаем замену $x\pm at$?</summary><div class="a">Это характеристики уравнения: вдоль прямых $x\pm at=\text{const}$ распространяются волны. В этих переменных уравнение становится простым $u_{\xi\eta}=0$.</div></details>
+<details class="q"><summary>Что значит интеграл от $\psi$?</summary><div class="a">Вклад начальной скорости: точки, которым дали толчок, «тянут» за собой соседние в пределах расстояния $at$.</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 17, 18 ============ -->
+<article class="ticket miss" id="b17" data-n="17" data-title="Билет 17 — вопрос пока не дали" data-sub="добавить, когда будет известна формулировка">
+<span class="tag">Билет 17</span>
+<h2>Вопрос пока неизвестен</h2>
+<p>Преподаватель этот вопрос не давал. Когда формулировка появится, его можно добавить.</p>
+</article>
+<article class="ticket miss" id="b18" data-n="18" data-title="Билет 18 — формулировки нет" data-sub="добавить, когда появится">
+<span class="tag">Билет 18</span>
+<h2>Вопрос пока неизвестен</h2>
+<p>Формулировки пока нет. Когда она появится, вопрос можно добавить.</p>
+</article>
+
+<!-- ============ БИЛЕТ 19 ============ -->
+<article class="ticket" id="b19" data-n="19" data-title="Решение волнового уравнения методом разделения переменных (Фурье)" data-sub="стоячие волны, собственные частоты, коэффициенты A_n, B_n">
+<span class="tag">Билет 19</span>
+<h2>Решение волнового уравнения методом Фурье</h2>
+<div class="short"><b>Кратко</b>Как в теплопроводности: $X_n=\sin\frac{n\pi x}{l}$. Но для $T$ уравнение второго порядка $T''+\omega_n^2T=0$, поэтому вместо экспоненты колебания $A_n\cos\omega_nt+B_n\sin\omega_nt$. Ответ — сумма стоячих волн.</div>
+<p><b>Задача (закреплённая струна):</b></p>
+$$u_{tt}=a^2u_{xx},\quad0\lt x\lt l;\qquad u(0,t)=u(l,t)=0;\qquad u(x,0)=\varphi(x),\ u_t(x,0)=\psi(x)$$
+<h3>Решение</h3>
+<ol>
+<li>$u=X(x)T(t)$: $XT''=a^2X''T\Rightarrow\frac{T''}{a^2T}=\frac{X''}{X}=-\lambda$.</li>
+<li>$X''+\lambda X=0$, $X(0)=X(l)=0$ — как в билете 15: $\lambda_n=\left(\frac{n\pi}{l}\right)^2$, $X_n=\sin\frac{n\pi x}{l}$.</li>
+<li>$T_n''+\omega_n^2T_n=0$, $\omega_n=\frac{an\pi}{l}$. Характеристическое уравнение $k^2+\omega_n^2=0$, $k=\pm i\omega_n$ (билет 7):
+$$T_n=A_n\cos\omega_nt+B_n\sin\omega_nt$$</li>
+</ol>
+<div class="key">$$u(x,t)=\sum_{n=1}^{\infty}\left(A_n\cos\frac{an\pi t}{l}+B_n\sin\frac{an\pi t}{l}\right)\sin\frac{n\pi x}{l}$$</div>
+<p><b>Коэффициенты из начальных условий:</b></p>
+<ul>
+<li>$t=0$: $\varphi=\sum A_n\sin\frac{n\pi x}{l}$, значит $A_n=\frac2l\int_0^l\varphi\sin\frac{n\pi x}{l}dx$.</li>
+<li>$u_t$ при $t=0$: $\psi=\sum B_n\frac{an\pi}{l}\sin\frac{n\pi x}{l}$, значит $B_n=\frac{2}{an\pi}\int_0^l\psi\sin\frac{n\pi x}{l}dx$.</li>
+</ul>
+<div class="ex"><b>Пример (лаба 5).</b> $u_{tt}=9u_{xx}$ ($a=3$), $u(x,0)=21\sin6\pi x-11\sin11\pi x$, $u_t(x,0)=0$. Начальная форма уже из синусов, поэтому $B_n=0$, а частоты $\omega=3\cdot6\pi=18\pi$ и $3\cdot11\pi=33\pi$:
+$$u=21\cos18\pi t\,\sin6\pi x-11\cos33\pi t\,\sin11\pi x$$</div>
+<figure><svg data-plot="b19" viewBox="0 0 360 220" role="img" aria-label="Стоячие волны n = 1, 2, 3"></svg><figcaption>Первые три стоячие волны (моды) $\sin n\pi x$ на струне длины 1. Точки, где синус равен нулю, — <b>узлы</b>: они никогда не двигаются. У $n$-й моды $n-1$ внутренних узлов.</figcaption></figure>
+<p><b>Смысл:</b> каждое слагаемое — <b>стоячая волна</b>: форма $\sin\frac{n\pi x}{l}$ колеблется с частотой $\omega_n=\frac{an\pi}{l}$. $\omega_1$ — основной тон, остальные — обертоны (кратные частоты). Колебания не затухают (нет трения).</p>
+<h3>Сравнение с теплопроводностью</h3>
+<div class="tw"><table><thead><tr><th></th><th>Тепло (билет 15)</th><th>Струна</th></tr></thead><tbody>
+<tr><td>Уравнение для $T$</td><td>$T'+a^2\lambda T=0$</td><td>$T''+a^2\lambda T=0$</td></tr>
+<tr><td>$T_n$</td><td>затухающая экспонента</td><td>$\cos$ и $\sin$ — колебания</td></tr>
+<tr><td>Начальных условий</td><td>1</td><td>2 (форма и скорость)</td></tr>
+</tbody></table></div>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Откуда множитель $\frac{an\pi}{l}$ в формуле для $B_n$?</summary><div class="a">При дифференцировании по $t$: $(B_n\sin\omega_nt)'=B_n\omega_n\cos\omega_nt$, при $t=0$ это $B_n\omega_n$. Делим коэффициент Фурье функции $\psi$ на $\omega_n$.</div></details>
+<details class="q"><summary>Что будет, если ударить по струне, а не оттянуть?</summary><div class="a">Тогда $\varphi=0$, $\psi\ne0$: все $A_n=0$, решение состоит из синусов по времени.</div></details>
+</article>
+
+<!-- ============ БИЛЕТ 20 ============ -->
+<article class="ticket" id="b20" data-n="20" data-title="Приближённое решение задачи Коши методом Эйлера. Погрешность" data-sub="ломаная Эйлера, шаг h, локальная O(h²), глобальная O(h), правило Рунге">
+<span class="tag">Билет 20</span>
+<h2>Метод Эйлера для задачи Коши. Погрешность</h2>
+<div class="short"><b>Кратко</b>Двигаемся маленькими шагами $h$ по касательной: $y_{k+1}=y_k+h\,f(x_k,y_k)$. Ошибка одного шага $O(h^2)$, итоговая $O(h)$: при уменьшении шага вдвое ошибка уменьшается примерно вдвое. Метод первого порядка.</div>
+<p><b>Задача Коши:</b> $y'=f(x,y)$, $y(x_0)=y_0$, найти $y$ на $[x_0,X]$.</p>
+<h3>Формула</h3>
+<p>Сетка: $x_k=x_0+kh$, $h=\frac{X-x_0}{N}$ — шаг.</p>
+<div class="key">$$y_{k+1}=y_k+h\,f(x_k,y_k),\qquad k=0,1,\dots,N-1$$</div>
+<p><b>Откуда:</b> формула Тейлора $y(x+h)=y(x)+h\,y'(x)+\frac{h^2}{2}y''(\xi)$. Отбрасываем последнее слагаемое и вместо $y'$ подставляем $f(x,y)$.</p>
+<p><b>Геометрически:</b> из точки $(x_k,y_k)$ идём по касательной с наклоном $f(x_k,y_k)$ на расстояние $h$. Получается <b>ломаная Эйлера</b>.</p>
+<h3>Погрешность</h3>
+<ul>
+<li><b>Локальная</b> (на одном шаге): отброшенное $\frac{h^2}{2}y''(\xi)=O(h^2)$.</li>
+<li><b>Глобальная</b> (в конце отрезка): шагов $N=\frac{X-x_0}{h}$, ошибки накапливаются: $N\cdot O(h^2)=O(h)$.</li>
+<li><b>Правило Рунге</b> (оценка без точного решения): считаем с шагом $h$ и $\frac h2$. Для метода 1-го порядка ошибка $y_{h/2}\approx y_{h/2}-y_h$.</li>
+<li>Точнее: улучшенный метод Эйлера (Хойна) $O(h^2)$, Рунге–Кутта 4 порядка $O(h^4)$.</li>
+</ul>
+<div class="ex"><b>Пример (лаба 2).</b> $y'=3x-\frac yx$, $y(1)=1$, точное $y=x^2$.<br>
+Первый шаг, $h=0{,}2$: $y_1=1+0{,}2\cdot(3\cdot1-\frac11)=1{,}4$; точно $1{,}2^2=1{,}44$, ошибка $0{,}04=\frac{h^2}{2}y''=\frac{0{,}04}{2}\cdot2$ ✓.
+<div class="tw"><table><thead><tr><th>$h$</th><th>$y(2)$ по Эйлеру</th><th>Точно</th><th>Ошибка</th></tr></thead><tbody>
+<tr><td>0,2</td><td>3,844444</td><td>4</td><td>0,155556</td></tr>
+<tr><td>0,1</td><td>3,923684</td><td>4</td><td>0,076316</td></tr>
+</tbody></table></div>
+Шаг уменьшили вдвое — ошибка уменьшилась в $\frac{0{,}155556}{0{,}076316}\approx2{,}04$ раза: первый порядок.</div>
+<figure><svg data-plot="b20" viewBox="0 0 360 220" role="img" aria-label="Ломаная Эйлера и точное решение"></svg><figcaption>Увеличенный участок $[1{,}4;\,2]$. Точное решение $y=x^2$ (серая линия) и ломаные Эйлера с $h=0{,}2$ (красная) и $h=0{,}1$ (синяя). Ломаная идёт ниже кривой: касательная к выпуклой вниз функции лежит под графиком.</figcaption></figure>
+<h3>Могут спросить</h3>
+<details class="q"><summary>Почему ломаная ниже точного решения?</summary><div class="a">$y''=2&gt;0$, график выпуклый вниз, а касательная к такому графику всегда ниже него. Поэтому каждый шаг немного «недотягивает».</div></details>
+<details class="q"><summary>Как уменьшить ошибку?</summary><div class="a">Уменьшить шаг (ошибка пропорциональна $h$) или взять метод более высокого порядка (Рунге–Кутта).</div></details>
+</article>
+
+<!-- ============ ДОПОЛНИТЕЛЬНО ============ -->
+<article class="ticket" id="d1" data-n="Д1" data-title="Дополнительно: классификация уравнений 2 порядка в частных производных" data-sub="гиперболические, параболические, эллиптические">
+<span class="tag">Дополнительно</span>
+<h2>Классификация уравнений 2 порядка в частных производных</h2>
+<div class="short"><b>Кратко</b>Тип определяется знаком $D=a_{12}^2-a_{11}a_{22}$ при старших производных: $D&gt;0$ — гиперболическое (волны), $D=0$ — параболическое (тепло), $D&lt;0$ — эллиптическое (равновесие).</div>
+$$a_{11}u_{xx}+2a_{12}u_{xy}+a_{22}u_{yy}+b_1u_x+b_2u_y+cu=f$$
+<div class="tw"><table><thead><tr><th>$D$</th><th>Тип</th><th>Пример</th><th>Процесс</th></tr></thead><tbody>
+<tr><td>$&gt;0$</td><td>гиперболическое</td><td>$u_{tt}=a^2u_{xx}$</td><td>колебания, волны (билеты 4, 16, 19)</td></tr>
+<tr><td>$=0$</td><td>параболическое</td><td>$u_t=a^2u_{xx}$</td><td>теплопроводность, диффузия (билеты 8, 15)</td></tr>
+<tr><td>$&lt;0$</td><td>эллиптическое</td><td>$u_{xx}+u_{yy}=0$</td><td>стационарные состояния (уравнение Лапласа)</td></tr>
+</tbody></table></div>
+<p>Коэффициент при смешанной производной берётся с двойкой: в $2a_{12}u_{xy}$ стоит $a_{12}$, а не $2a_{12}$.</p>
+</article>
+
+<article class="ticket" id="d2" data-n="Д2" data-title="Дополнительно: неоднородные уравнения (внешний источник или сила)" data-sub="разложение по собственным функциям, лабы 4 и 6">
+<span class="tag">Дополнительно</span>
+<h2>Неоднородные уравнения: источник тепла или внешняя сила</h2>
+<div class="short"><b>Кратко</b>Если в уравнении есть $f(x,t)$, решение ищут в виде $\sum T_n(t)\sin\frac{n\pi x}{l}$ с неизвестными функциями $T_n(t)$. Источник раскладывают по тем же синусам, и для каждого $T_n$ получается обыкновенное неоднородное ОДУ.</div>
+<p><b>Теплопроводность</b> $u_t=a^2u_{xx}+f$: $T_n'+\omega_nT_n=f_n(t)$, где $\omega_n=\left(\frac{an\pi}{l}\right)^2$, $f_n=\frac2l\int_0^lf\sin\frac{n\pi x}{l}dx$.</p>
+<p><b>Струна</b> $u_{tt}=a^2u_{xx}+f$: $T_n''+\omega_n^2T_n=f_n(t)$, $\omega_n=\frac{an\pi}{l}$.</p>
+<div class="ex"><b>Лаба 4.</b> $u_t=\frac14u_{xx}+10\sin3t\sin2x$, нулевые условия. Только $n=2$: $T'+T=10\sin3t$, $T(0)=0$.
+$$u=\left(\sin3t-3\cos3t+3e^{-t}\right)\sin2x$$
+<b>Лаба 6.</b> Ответ $U=\left(e^{-3t}-\cos t+3\sin t\right)\sin7x$.</div>
+<p><b>Резонанс</b> (только у струны): если частота силы совпадает с собственной частотой $\omega_n$, амплитуда растёт как $t\sin\omega_nt$. У уравнения теплопроводности резонанса нет.</p>
+</article>
+
+<footer>Билеты по дифференциальным уравнениям и рядам Фурье. Все примеры проверены в SymPy.</footer>
+</main>
+
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const arts=[...document.querySelectorAll('article.ticket')];
+const norm=s=>s.toLowerCase().replace(/ё/g,'е');
+const clean=s=>s.replace(/\\(begin|end)\{[a-z]+\}/g,' ').replace(/\\[a-zA-Z]+/g,' ').replace(/[$_^{}&]/g,' ').replace(/\s+/g,' ');
+
+// индекс для поиска (до отрисовки формул)
+const idx=arts.map(a=>{const raw=clean(a.dataset.title+' '+a.dataset.sub+' '+a.textContent);return{a,raw,n:norm(raw)}});
+
+// список
+const list=$('#list');
+const KEY='bilety-known';
+let known={};try{known=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function hl(text,toks){let s=esc(text);toks.forEach(t=>{if(!t)return;const re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');s=s.replace(re,'<mark>$1</mark>')});return s}
+function render(){
+  const q=norm($('#q').value.trim());const toks=q.split(/\s+/).filter(Boolean);
+  list.innerHTML='';let shown=0,addedSep=false;
+  idx.forEach(({a,raw,n})=>{
+    if(toks.length&&!toks.every(t=>n.includes(t)))return;
+    if(!toks.length&&a.id.startsWith('d')&&!addedSep){const s=document.createElement('li');s.className='sep';s.textContent='Дополнительно';list.appendChild(s);addedSep=true}
+    shown++;
+    const li=document.createElement('li');
+    if(a.classList.contains('miss'))li.classList.add('miss');
+    if(known[a.id])li.classList.add('known');
+    let sub=a.dataset.sub;
+    if(toks.length){const i=n.indexOf(toks[0]);const st=Math.max(0,i-50);sub=(st?'…':'')+raw.slice(st,i+90).trim()+'…'}
+    li.innerHTML=`<a href="#${a.id}"><span class="num">${a.dataset.n}</span><span class="t">${hl(a.dataset.title,toks)}<span class="s">${hl(sub,toks)}</span></span><span class="done" aria-label="${known[a.id]?'выучено':''}"></span></a>`;
+    list.appendChild(li);
+  });
+  $('#empty').style.display=shown?'none':'block';
+  const real=arts.filter(a=>!a.classList.contains('miss'));const k=real.filter(a=>known[a.id]).length;
+  $('#pc').textContent=`Выучено ${k} из ${real.length}`;$('#pm').style.width=(k/real.length*100)+'%';
+}
+
+// подсветка в открытом билете
+function unmark(a){a.querySelectorAll('mark.qm').forEach(m=>{m.replaceWith(document.createTextNode(m.textContent))});a.normalize()}
+function markIn(a,toks){
+  if(!toks.length)return null;
+  const w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.katex,svg,script')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[];let n;while(n=w.nextNode())nodes.push(n);
+  let first=null;
+  nodes.forEach(node=>{
+    const txt=node.textContent,low=norm(txt);let pos=[];
+    toks.forEach(t=>{let i=low.indexOf(t);while(i>=0){pos.push([i,i+t.length]);i=low.indexOf(t,i+t.length)}});
+    if(!pos.length)return;pos.sort((x,y)=>x[0]-y[0]);
+    const frag=document.createDocumentFragment();let last=0;
+    pos.forEach(([s,e])=>{if(s<last)return;frag.appendChild(document.createTextNode(txt.slice(last,s)));const m=document.createElement('mark');m.className='qm';m.textContent=txt.slice(s,e);frag.appendChild(m);if(!first)first=m;last=e});
+    frag.appendChild(document.createTextNode(txt.slice(last)));node.replaceWith(frag);
+  });
+  return first;
+}
+
+// подвал билета: выучено, назад/вперёд
+arts.forEach((a,i)=>{
+  const f=document.createElement('div');f.className='foot';
+  if(!a.classList.contains('miss')){const b=document.createElement('button');b.type='button';b.className='knowbtn';const set=()=>{b.classList.toggle('on',!!known[a.id]);b.textContent=known[a.id]?'✓ Выучено':'Отметить как выученный'};set();b.onclick=()=>{known[a.id]=!known[a.id];try{localStorage.setItem(KEY,JSON.stringify(known))}catch(e){}set();render()};f.appendChild(b)}
+  const prev=arts[i-1],next=arts[i+1];
+  f.insertAdjacentHTML('beforeend',(prev?`<a href="#${prev.id}"><button type="button" tabindex="-1">← ${prev.dataset.n}</button></a>`:'<span></span>')+(next?`<a href="#${next.id}"><button type="button" tabindex="-1">${next.dataset.n} →</button></a>`:'<span></span>'));
+  a.appendChild(f);
+});
+
+// маршрутизация
+let lastScroll=0;
+function route(){
+  const id=location.hash.slice(1);const a=document.getElementById(id);
+  arts.forEach(x=>{x.classList.remove('on');unmark(x)});
+  if(a&&a.classList.contains('ticket')){
+    if(!document.body.classList.contains('reading'))lastScroll=scrollY;
+    document.body.classList.add('reading');a.classList.add('on');
+    const toks=norm($('#q').value.trim()).split(/\s+/).filter(Boolean);
+    const m=markIn(a,toks);
+    if(m){const y=m.getBoundingClientRect().top+scrollY-120;scrollTo(0,y)}else scrollTo(0,0);
+    document.title='Билет '+a.dataset.n+' — математика';
+  }else{
+    document.body.classList.remove('reading');document.title='Билеты по математике';scrollTo(0,lastScroll);
+  }
+}
+addEventListener('hashchange',route);
+$('#back').onclick=()=>{history.length>1&&location.hash?location.hash='':location.hash=''};
+$('#q').addEventListener('input',()=>{render();if(document.body.classList.contains('reading'))location.hash=''});
+$('#clr').onclick=()=>{$('#q').value='';render();$('#q').focus()};
+
+// графики
+const NS='http://www.w3.org/2000/svg';
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e}
+function plot(svg,o){
+  const vb=svg.viewBox.baseVal,W=vb.width,H=vb.height,P={l:34,r:10,t:10,b:24};
+  let [x0,x1]=o.x,[y0,y1]=o.y;
+  const iw=W-P.l-P.r,ih=H-P.t-P.b;
+  if(o.equal){const s=Math.min(iw/(x1-x0),ih/(y1-y0));const cx=(x0+x1)/2,cy=(y0+y1)/2;x0=cx-iw/s/2;x1=cx+iw/s/2;y0=cy-ih/s/2;y1=cy+ih/s/2}
+  const X=x=>P.l+(x-x0)/(x1-x0)*iw,Y=y=>P.t+(1-(y-y0)/(y1-y0))*ih;
+  const clip='c'+Math.random().toString(36).slice(2);
+  const defs=el('defs',{});const cp=el('clipPath',{id:clip});cp.appendChild(el('rect',{x:P.l,y:P.t,width:iw,height:ih}));defs.appendChild(cp);svg.appendChild(defs);
+  (o.xt||[]).forEach(([v,s])=>{svg.appendChild(el('line',{x1:X(v),x2:X(v),y1:P.t,y2:P.t+ih,stroke:'var(--grid)'}));const t=el('text',{x:X(v),y:H-7,'text-anchor':'middle'});t.textContent=s;svg.appendChild(t)});
+  (o.yt||[]).forEach(([v,s])=>{svg.appendChild(el('line',{x1:P.l,x2:P.l+iw,y1:Y(v),y2:Y(v),stroke:'var(--grid)'}));const t=el('text',{x:P.l-5,y:Y(v)+4,'text-anchor':'end'});t.textContent=s;svg.appendChild(t)});
+  if(y0<0&&y1>0)svg.appendChild(el('line',{x1:P.l,x2:P.l+iw,y1:Y(0),y2:Y(0),stroke:'var(--soft)','stroke-width':1}));
+  if(x0<0&&x1>0)svg.appendChild(el('line',{x1:X(0),x2:X(0),y1:P.t,y2:P.t+ih,stroke:'var(--soft)','stroke-width':1}));
+  const g=el('g',{'clip-path':`url(#${clip})`});svg.appendChild(g);
+  (o.f||[]).forEach(s=>{
+    const a=s.a??x0,b=s.b??x1,N=s.n||400;let d='',pen=false;
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N;const y=s.fn(x);if(!isFinite(y)||Math.abs(y)>1e6){pen=false;continue}
+      if(s.jump&&i>0){const xp=a+(b-a)*(i-1)/N;if(Math.abs(s.fn(xp)-y)>s.jump)pen=false}
+      d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true}
+    g.appendChild(el('path',{d,fill:'none',stroke:s.c||'var(--blue)','stroke-width':s.w||2,'stroke-dasharray':s.dash||'',opacity:s.o??1,'stroke-linejoin':'round'}));
+  });
+  (o.par||[]).forEach(s=>{let d='';for(let i=0;i<=200;i++){const t=s.t0+(s.t1-s.t0)*i/200;d+=(i?'L':'M')+X(s.x(t)).toFixed(1)+' '+Y(s.y(t)).toFixed(1)}g.appendChild(el('path',{d,fill:'none',stroke:s.c,'stroke-width':s.w||1.5,'stroke-dasharray':s.dash||''}))});
+  (o.poly||[]).forEach(s=>{g.appendChild(el('polyline',{points:s.pts.map(([x,y])=>X(x).toFixed(1)+','+Y(y).toFixed(1)).join(' '),fill:'none',stroke:s.c,'stroke-width':s.w||2}));if(s.dots)s.pts.forEach(([x,y])=>g.appendChild(el('circle',{cx:X(x),cy:Y(y),r:3,fill:s.c})))});
+  (o.seg||[]).forEach(s=>g.appendChild(el('line',{x1:X(s[0]),y1:Y(s[1]),x2:X(s[2]),y2:Y(s[3]),stroke:s[4]||'var(--soft)','stroke-width':s[5]||1.5,'stroke-dasharray':s[6]||''})));
+  (o.pts||[]).forEach(p=>{svg.appendChild(el('circle',{cx:X(p.x),cy:Y(p.y),r:p.r??4,fill:p.c||'var(--blue)'}));if(p.l){const t=el('text',{x:X(p.x)+(p.dx??6),y:Y(p.y)+(p.dy??-6),class:'lbl','text-anchor':p.anchor||'start'});t.textContent=p.l;svg.appendChild(t)}});
+}
+const B='var(--blue)',R='var(--red)',S='var(--soft)',PI=Math.PI;
+const sq=(x,N)=>{let s=0;for(let k=1;k<=N;k+=2)s+=Math.sin(k*x)/k;return 4/PI*s};
+const saw=x=>{const y=((x+PI)%(2*PI)+2*PI)%(2*PI)-PI;return y};
+const tri=x=>Math.abs(saw(x));
+const piT=[[-PI,'−π'],[0,'0'],[PI,'π']];
+function euler(h){let x=1,y=1;const p=[[x,y]];for(let i=0;i<Math.round(1/h);i++){y+=h*(3*x-y/x);x+=h;p.push([x,y])}return p}
+const P={
+ b1:{x:[-2,2],y:[-4,4],xt:[[-2,'−2'],[-1,'−1'],[1,'1'],[2,'2']],yt:[[-4,'−4'],[-2,'−2'],[2,'2'],[4,'4']],f:[-1,-.5,-.2,.2,.5,2].map(C=>({fn:x=>C*Math.exp(x*x/2),c:S,w:1.2,o:.7})).concat([{fn:x=>Math.exp(x*x/2),c:B,w:3}]),pts:[{x:0,y:1,l:'(0; 1)'}]},
+ b2:{x:[.2,2.5],y:[-2,7],xt:[[.5,'0,5'],[1,'1'],[1.5,'1,5'],[2,'2']],yt:[[0,'0'],[2,'2'],[4,'4'],[6,'6']],f:[-1,-.5,.5,1].map(C=>({fn:x=>x*x+C/x,c:S,w:1.2,o:.7})).concat([{fn:x=>x*x,c:B,w:3}]),pts:[{x:1,y:1,l:'(1; 1)',dy:-8}]},
+ b3:{x:[0,2*PI],y:[-2.2,2.2],xt:[[0,'0'],[PI,'π'],[2*PI,'2π']],yt:[[-2,'−2'],[-1,'−1'],[1,'1'],[2,'2']],f:[{fn:Math.sin,c:B,w:2.5},{fn:Math.cos,c:R,w:2.5},{fn:x=>2*Math.sin(x),c:B,w:1.5,dash:'5 4'}],pts:[{x:PI/2,y:1,l:'sin x',c:B,dy:-8},{x:0,y:1,l:'cos x',c:R,dx:8,dy:16},{x:PI/2,y:2,l:'2 sin x',c:B,dy:14,dx:8}]},
+ b5:{x:[-2,1],y:[-3,5],xt:[[-2,'−2'],[-1,'−1'],[0,'0'],[1,'1']],yt:[[-2,'−2'],[0,'0'],[2,'2'],[4,'4']],f:[[1,0],[0,1],[1,1],[2,-1],[-1,0.5]].map(([a,b])=>({fn:x=>a*Math.exp(x)+b*Math.exp(2*x),c:S,w:1.2,o:.7})).concat([{fn:x=>Math.exp(2*x)-Math.exp(x),c:B,w:3}])},
+ b6:{x:[0,6],y:[-1,2],xt:[[0,'0'],[2,'2'],[4,'4'],[6,'6']],yt:[[-1,'−1'],[0,'0'],[1,'1'],[2,'2']],f:[[1,0],[1,-1],[0,1],[1,2],[-0.5,1]].map(([a,b],i)=>({fn:x=>(a+b*x)*Math.exp(-x),c:i==3?B:S,w:i==3?3:1.5,o:i==3?1:.8}))},
+ b7:{x:[0,12],y:[-1.1,1.1],xt:[[0,'0'],[4,'4'],[8,'8'],[12,'12']],yt:[[-1,'−1'],[0,'0'],[1,'1']],f:[{fn:x=>Math.exp(-x/4),c:R,dash:'5 4',w:1.5},{fn:x=>-Math.exp(-x/4),c:R,dash:'5 4',w:1.5},{fn:x=>Math.exp(-x/4)*Math.cos(2*x),c:B,w:2.5}]},
+ b8:{x:[0,1],y:[0,1.1],xt:[[0,'0'],[.5,'0,5'],[1,'1']],yt:[[0,'0'],[.5,'0,5'],[1,'1']],f:[0,.05,.1,.2].map((t,i)=>({fn:x=>Math.exp(-PI*PI*t)*Math.sin(PI*x),c:i?B:S,w:i?2:2.5,o:1-i*.2}))},
+ b9:{x:[-3,5.5],y:[-2.3,4.6],equal:true,xt:[[-2,'−2'],[0,'0'],[2,'2'],[4,'4']],yt:[[-2,'−2'],[2,'2'],[4,'4']],par:[{x:t=>2*Math.cos(t),y:t=>2*Math.sin(t),t0:0,t1:2*PI,c:R,dash:'4 4'},{x:t=>1.1*Math.cos(t),y:t=>1.1*Math.sin(t),t0:0,t1:Math.atan2(4,3),c:B,w:1.5}],seg:[[0,0,3,4,B,2.5],[3,0,3,4,S,1,'3 3'],[0,4,3,4,S,1,'3 3'],[1,1.732,-2,0,R,1],[-2,0,1,-1.732,R,1],[1,-1.732,1,1.732,R,1]],pts:[{x:3,y:4,l:'3+4i'},{x:1,y:1.732,c:R,l:'1+i√3',dx:-8,dy:-6,anchor:'end'},{x:-2,y:0,c:R,l:'−2',dx:-8,dy:-8,anchor:'end'},{x:1,y:-1.732,c:R,l:'1−i√3',dx:6,dy:14},{x:1.4,y:.55,r:0,l:'φ'},{x:1.2,y:2.4,r:0,l:'r = 5',anchor:'end',dx:0}]},
+ b10:{x:[0,2*PI],y:[-1.2,1.2],xt:[[0,'0'],[PI,'π'],[2*PI,'2π']],yt:[[-1,'−1'],[0,'0'],[1,'1']],f:[{fn:Math.sin,c:B,w:2.5},{fn:x=>Math.sin(2*x),c:R,w:2},{fn:x=>Math.sin(3*x),c:S,w:1.5}]},
+ b11:{x:[-PI,PI],y:[-1.4,1.4],xt:piT,yt:[[-1,'−1'],[0,'0'],[1,'1']],f:[{fn:x=>x<0?-1:1,c:S,w:1.5,dash:'5 4',jump:.5},{fn:x=>sq(x,1),c:S,w:1.5},{fn:x=>sq(x,5),c:R,w:1.8},{fn:x=>sq(x,29),c:B,w:2.2,n:800}]},
+ b12:{x:[-3*PI,3*PI],y:[-.3,3.5],xt:[[-2*PI,'−2π'],[0,'0'],[2*PI,'2π']],yt:[[0,'0'],[PI,'π']],f:[{fn:tri,c:S,w:3,o:.6},{fn:x=>PI/2-4/PI*(Math.cos(x)+Math.cos(3*x)/9+Math.cos(5*x)/25),c:B,w:2}]},
+ b13:{x:[-3*PI,3*PI],y:[-4,4],xt:[[-2*PI,'−2π'],[0,'0'],[2*PI,'2π']],yt:[[-PI,'−π'],[0,'0'],[PI,'π']],f:[{fn:saw,c:S,w:3,o:.6,jump:3},{fn:x=>{let s=0;for(let n=1;n<=3;n++)s+=2*(-1)**(n+1)*Math.sin(n*x)/n;return s},c:R,w:1.6},{fn:x=>{let s=0;for(let n=1;n<=12;n++)s+=2*(-1)**(n+1)*Math.sin(n*x)/n;return s},c:B,w:2,n:900}]},
+ b14:{x:[-3,3],y:[-1.4,1.4],xt:[[-3,'−3'],[-1,'−1'],[1,'1'],[3,'3']],yt:[[-1,'−1'],[0,'0'],[1,'1']],f:[{fn:x=>saw(PI*x)/PI,c:S,w:3,o:.6,jump:1},{fn:x=>{let s=0;for(let n=1;n<=8;n++)s+=2*(-1)**(n+1)*Math.sin(n*PI*x)/(n*PI);return s},c:B,w:2,n:800}]},
+ b15:{x:[0,PI],y:[-.2,1.5],xt:[[0,'0'],[PI/2,'π/2'],[PI,'π']],yt:[[0,'0'],[1,'1']],f:[0,.03,.1,.5].map((t,i)=>({fn:x=>Math.exp(-t)*Math.sin(x)+.5*Math.exp(-25*t)*Math.sin(5*x),c:i?B:S,w:i?2:2.5,o:1-i*.2}))},
+ b16:{x:[-5,5],y:[-.05,1.1],xt:[[-4,'−4'],[-2,'−2'],[0,'0'],[2,'2'],[4,'4']],yt:[[0,'0'],[.5,'0,5'],[1,'1']],f:[[0,S],[1,R],[3,B]].map(([t,c])=>({fn:x=>(Math.exp(-((x-t)**2))+Math.exp(-((x+t)**2)))/2,c,w:2.3}))},
+ b19:{x:[0,1],y:[-1.2,1.2],xt:[[0,'0'],[.5,'0,5'],[1,'1']],yt:[[-1,'−1'],[0,'0'],[1,'1']],f:[[1,B],[2,R],[3,S]].flatMap(([n,c])=>[{fn:x=>Math.sin(n*PI*x),c,w:2.2},{fn:x=>-Math.sin(n*PI*x),c,w:1.2,dash:'4 4',o:.7}]),pts:[{x:.5,y:0,c:R,r:4},{x:1/3,y:0,c:S,r:4},{x:2/3,y:0,c:S,r:4}]},
+ b20:{x:[1.4,2.02],y:[1.8,4.1],xt:[[1.4,'1,4'],[1.6,'1,6'],[1.8,'1,8'],[2,'2']],yt:[[2,'2'],[3,'3'],[4,'4']],f:[{fn:x=>x*x,c:S,w:3,o:.7}],poly:[{pts:euler(.2),c:R,w:2,dots:true},{pts:euler(.1),c:B,w:2,dots:true}]}
+};
+document.querySelectorAll('svg[data-plot]').forEach(s=>plot(s,P[s.dataset.plot]));
+
+if(typeof renderMathInElement==='function')renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option']});
+render();route();
+}
+</script>
+</body>
+</html>
